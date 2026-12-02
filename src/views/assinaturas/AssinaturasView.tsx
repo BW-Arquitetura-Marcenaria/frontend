@@ -1,12 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import FeedbackMessage from "@/components/FeedbackMessage";
-import { getPerfilAtual } from "@/api/auth";
 import { useAssinaturasViewModel } from "@/viewmodels/assinaturas/useAssinaturasViewModel";
+import { useEnviarContratoViewModel, type CampoSignatario } from "@/viewmodels/assinaturas/useEnviarContratoViewModel";
 import type { AssinaturaContrato, AssinaturaSignatario, AssinaturaSignatarioRequest } from "@/models/Assinatura";
-import {
-  TAMANHO_MAX_SUGERIDO, cpfValido, emailValido, formatarData, formatarTamanho,
-  mapearErrosDeCampo, maskCpf, maskTelefone, onlyDigits,
-} from "@/utils/assinaturaForm";
+import { formatarData, formatarTamanho } from "@/utils/assinaturaForm";
 
 // ── Badges ────────────────────────────────────────────────────────────────
 const STATUS_CONTRATO: Record<string, { label: string; cls: string }> = {
@@ -39,9 +36,7 @@ function resumoSignatarios(s: AssinaturaSignatario[] | null | undefined): string
   return `${assinados} de ${lista.length} assinado${lista.length > 1 ? "s" : ""}`;
 }
 
-// ── Formulário ────────────────────────────────────────────────────────────
-type SigForm = { key: number; nome: string; email: string; telefone: string; cpf: string };
-const novoSig = (key: number): SigForm => ({ key, nome: "", email: "", telefone: "", cpf: "" });
+// ── Formulário (renderização; lógica em useEnviarContratoViewModel) ───────
 const inputCls = "w-full rounded-md border border-bw-border bg-bw-white px-3 py-2 text-sm placeholder-bw-ph focus:border-bw-dourado focus:outline-none focus:ring-1 focus:ring-bw-dourado aria-[invalid=true]:border-red-500";
 const labelCls = "mb-1 block font-mono text-xs font-medium uppercase tracking-wider text-bw-preto";
 
@@ -55,22 +50,17 @@ function EnviarContratoModal({
   onClose: () => void;
   onClearError: () => void;
 }) {
+  const form = useEnviarContratoViewModel({ serverError, onSubmit, onClearError });
   const uid = useId();
   const titleId = `${uid}-title`;
   const fileInput = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const nextKey = useRef(2);
-  const [arquivo, setArquivo] = useState<File | null>(null);
-  const [arquivoErro, setArquivoErro] = useState("");
-  const [sigs, setSigs] = useState<SigForm[]>([novoSig(1)]);
-  const [erros, setErros] = useState<Record<string, string>>({});
-  const [tentou, setTentou] = useState(false);
-
-  // Esc fecha (exceto enviando) e Tab fica preso no diálogo
   const sendingRef = useRef(sending);
   const closeRef = useRef(onClose);
   sendingRef.current = sending;
   closeRef.current = onClose;
+
+  // Comportamento de diálogo (foco/teclado): Esc fecha (exceto enviando) e Tab fica preso no diálogo
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
     dialogRef.current?.querySelector<HTMLElement>("input,button")?.focus();
@@ -87,62 +77,11 @@ function EnviarContratoModal({
     return () => { window.removeEventListener("keydown", onKey); prev?.focus?.(); };
   }, []);
 
-  const validarArquivo = (f: File | null): string => {
-    if (!f) return "Selecione o arquivo PDF do contrato.";
-    const pdf = f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
-    if (!pdf) return "Apenas arquivos PDF são aceitos.";
-    if (f.size === 0) return "O arquivo está vazio.";
-    return "";
-  };
-
-  const escolherArquivo = (f: File | null) => {
-    onClearError();
-    if (!f) return;
-    const msg = validarArquivo(f);
-    setArquivoErro(msg);
-    setArquivo(msg ? null : f);
-    if (fileInput.current) fileInput.current.value = "";
-  };
-
-  const setSig = (key: number, patch: Partial<SigForm>) => {
-    onClearError();
-    setSigs(list => list.map(s => (s.key === key ? { ...s, ...patch } : s)));
-  };
-
-  const validar = (): boolean => {
-    const e: Record<string, string> = {};
-    const aErr = validarArquivo(arquivo);
-    setArquivoErro(aErr);
-    sigs.forEach((s, i) => {
-      if (!s.nome.trim()) e[`${i}.nome`] = "Informe o nome.";
-      if (!s.email.trim()) e[`${i}.email`] = "Informe o e-mail.";
-      else if (!emailValido(s.email)) e[`${i}.email`] = "E-mail inválido.";
-      if (s.cpf && !cpfValido(s.cpf)) e[`${i}.cpf`] = "CPF inválido.";
-      const t = onlyDigits(s.telefone);
-      if (t && (t.length < 10 || t.length > 11)) e[`${i}.telefone`] = "Telefone deve ter DDD + número.";
-    });
-    setErros(e);
-    return !aErr && Object.keys(e).length === 0;
-  };
-
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     if (sending) return;
-    setTentou(true);
-    if (!validar() || !arquivo) return;
-    const payload: AssinaturaSignatarioRequest[] = sigs.map(s => {
-      const item: AssinaturaSignatarioRequest = { nome: s.nome.trim(), email: s.email.trim() };
-      if (s.cpf) item.cpf = maskCpf(s.cpf); // 000.000.000-00
-      const tel = onlyDigits(s.telefone);
-      if (tel) item.telefone = tel; // DDD + número, só dígitos
-      return item;
-    });
-    const ok = await onSubmit(arquivo, payload);
-    if (ok) onClose();
+    if (await form.submit()) onClose();
   };
-
-  const { geral, porCampo } = mapearErrosDeCampo(serverError?.detalhes ?? []);
-  const erroCampo = (i: number, campo: string) => erros[`${i}.${campo}`] || porCampo[`${i}.${campo}`] || "";
 
   return (
     <div
@@ -165,43 +104,43 @@ function EnviarContratoModal({
             {serverError && (
               <div role="alert" className="rounded-md border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-700">
                 <p>{serverError.message}</p>
-                {geral.length > 0 && <ul className="mt-1 list-disc pl-5">{geral.map(g => <li key={g}>{g}</li>)}</ul>}
+                {form.errosGerais.length > 0 && <ul className="mt-1 list-disc pl-5">{form.errosGerais.map(g => <li key={g}>{g}</li>)}</ul>}
               </div>
             )}
 
             <div>
               <label htmlFor={`${uid}-arquivo`} className={labelCls}>Contrato (PDF)</label>
               <input ref={fileInput} id={`${uid}-arquivo`} type="file" accept="application/pdf,.pdf" disabled={sending}
-                aria-invalid={!!arquivoErro} aria-describedby={arquivoErro ? `${uid}-arquivo-err` : undefined}
-                onChange={e => escolherArquivo(e.target.files?.[0] ?? null)}
+                aria-invalid={!!form.arquivoErro} aria-describedby={form.arquivoErro ? `${uid}-arquivo-err` : undefined}
+                onChange={e => { form.escolherArquivo(e.target.files?.[0] ?? null); if (fileInput.current) fileInput.current.value = ""; }}
                 className="block w-full text-sm file:mr-3 file:rounded-md file:border file:border-bw-border file:bg-bw-areia file:px-3 file:py-2 file:text-sm file:text-bw-preto hover:file:bg-bw-hover" />
-              {arquivo && (
+              {form.arquivo && (
                 <div className="mt-2 flex items-center justify-between gap-3 rounded-md border border-bw-border bg-bw-areia/50 px-3 py-2 text-sm">
-                  <span className="min-w-0 truncate text-bw-preto" title={arquivo.name}>{arquivo.name}</span>
+                  <span className="min-w-0 truncate text-bw-preto" title={form.arquivo.name}>{form.arquivo.name}</span>
                   <span className="flex shrink-0 items-center gap-3 text-bw-muted">
-                    {formatarTamanho(arquivo.size)}
-                    <button type="button" disabled={sending} onClick={() => { setArquivo(null); onClearError(); }}
+                    {formatarTamanho(form.arquivo.size)}
+                    <button type="button" disabled={sending} onClick={form.removerArquivo}
                       aria-label="Remover arquivo selecionado" className="text-bw-madeira underline hover:text-bw-preto disabled:opacity-40">Remover</button>
                   </span>
                 </div>
               )}
-              {arquivo && arquivo.size > TAMANHO_MAX_SUGERIDO && (
+              {form.arquivoGrande && (
                 <p className="mt-1 text-xs text-amber-700">Arquivo acima de 1 MB: o servidor pode recusar o envio dependendo da configuração.</p>
               )}
-              {arquivoErro && <p id={`${uid}-arquivo-err`} role="alert" className="mt-1 text-xs text-red-600">{arquivoErro}</p>}
+              {form.arquivoErro && <p id={`${uid}-arquivo-err`} role="alert" className="mt-1 text-xs text-red-600">{form.arquivoErro}</p>}
             </div>
 
             <fieldset className="flex flex-col gap-3" disabled={sending}>
               <legend className={labelCls}>Signatários</legend>
-              {sigs.map((s, i) => {
+              {form.sigs.map((s, i) => {
                 const f = (c: string) => `${uid}-${s.key}-${c}`;
-                const field = (campo: keyof Omit<SigForm, "key">, label: string, props: React.InputHTMLAttributes<HTMLInputElement>, onChange: (v: string) => void) => {
-                  const err = erroCampo(i, campo);
+                const field = (campo: CampoSignatario, label: string, props: React.InputHTMLAttributes<HTMLInputElement>) => {
+                  const err = form.erroCampo(i, campo);
                   return (
                     <div>
                       <label htmlFor={f(campo)} className={labelCls}>{label}</label>
-                      <input id={f(campo)} value={s[campo]} onChange={e => onChange(e.target.value)} className={inputCls}
-                        aria-invalid={!!err && (tentou || !!porCampo[`${i}.${campo}`])} aria-describedby={err ? `${f(campo)}-err` : undefined} {...props} />
+                      <input id={f(campo)} value={s[campo]} onChange={e => form.setCampo(s.key, campo, e.target.value)} className={inputCls}
+                        aria-invalid={form.campoInvalido(i, campo)} aria-describedby={err ? `${f(campo)}-err` : undefined} {...props} />
                       {err && <p id={`${f(campo)}-err`} role="alert" className="mt-1 text-xs text-red-600">{err}</p>}
                     </div>
                   );
@@ -210,21 +149,21 @@ function EnviarContratoModal({
                   <div key={s.key} className="rounded-md border border-bw-border p-3">
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-sm font-medium text-bw-madeira">Signatário {i + 1}</span>
-                      {sigs.length > 1 && (
-                        <button type="button" onClick={() => setSigs(l => l.filter(x => x.key !== s.key))}
+                      {form.sigs.length > 1 && (
+                        <button type="button" onClick={() => form.removerSignatario(s.key)}
                           aria-label={`Remover signatário ${i + 1}`} className="text-xs text-red-600 underline hover:text-red-800">Remover</button>
                       )}
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2">
-                      {field("nome", "Nome", { type: "text", autoComplete: "off", placeholder: "Nome completo" }, v => setSig(s.key, { nome: v }))}
-                      {field("email", "E-mail", { type: "email", autoComplete: "off", placeholder: "email@exemplo.com" }, v => setSig(s.key, { email: v }))}
-                      {field("telefone", "Telefone (opcional)", { type: "tel", inputMode: "tel", autoComplete: "off", placeholder: "(11) 99999-9999" }, v => setSig(s.key, { telefone: maskTelefone(v) }))}
-                      {field("cpf", "CPF (opcional)", { type: "text", inputMode: "numeric", autoComplete: "off", placeholder: "000.000.000-00", className: `${inputCls} font-mono` }, v => setSig(s.key, { cpf: maskCpf(v) }))}
+                      {field("nome", "Nome", { type: "text", autoComplete: "off", placeholder: "Nome completo" })}
+                      {field("email", "E-mail", { type: "email", autoComplete: "off", placeholder: "email@exemplo.com" })}
+                      {field("telefone", "Telefone (opcional)", { type: "tel", inputMode: "tel", autoComplete: "off", placeholder: "(11) 99999-9999" })}
+                      {field("cpf", "CPF (opcional)", { type: "text", inputMode: "numeric", autoComplete: "off", placeholder: "000.000.000-00", className: `${inputCls} font-mono` })}
                     </div>
                   </div>
                 );
               })}
-              <button type="button" onClick={() => setSigs(l => [...l, novoSig(nextKey.current++)])}
+              <button type="button" onClick={form.adicionarSignatario}
                 className="self-start rounded-md border border-bw-border px-3 py-1.5 text-sm text-bw-preto hover:bg-bw-hover">+ Adicionar signatário</button>
             </fieldset>
           </div>
@@ -290,18 +229,8 @@ function ContratoCard({ a }: { a: AssinaturaContrato }) {
 // ── View ──────────────────────────────────────────────────────────────────
 export default function AssinaturasView() {
   const vm = useAssinaturasViewModel();
-  const isAdmin = getPerfilAtual() === "ADMIN" || import.meta.env.VITE_USE_MOCK === "true";
   const [modal, setModal] = useState(false);
-  const [sucesso, setSucesso] = useState("");
   const projeto = vm.projetos.find(p => p.id === vm.projetoId) ?? null;
-
-  useEffect(() => { setSucesso(""); }, [vm.projetoId]);
-
-  const enviar = async (arquivo: File, sigs: AssinaturaSignatarioRequest[]) => {
-    const ok = await vm.enviar(arquivo, sigs);
-    if (ok) setSucesso("Contrato enviado para assinatura com sucesso.");
-    return ok;
-  };
 
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
@@ -310,8 +239,8 @@ export default function AssinaturasView() {
           <h1 className="text-3xl font-semibold tracking-tight text-bw-preto sm:text-4xl">Contratos</h1>
           <p className="text-sm font-medium text-bw-muted">Assinatura eletrônica dos contratos de cada projeto</p>
         </div>
-        {isAdmin && (
-          <button type="button" disabled={!projeto} onClick={() => { setSucesso(""); vm.limparErroEnvio(); setModal(true); }}
+        {vm.isAdmin && (
+          <button type="button" disabled={!projeto} onClick={() => { vm.prepararEnvio(); setModal(true); }}
             className="rounded-md bg-bw-dourado px-3 py-1.5 text-sm text-white transition-colors hover:bg-bw-madeira disabled:cursor-not-allowed disabled:opacity-50">
             + Enviar contrato
           </button>
@@ -333,7 +262,7 @@ export default function AssinaturasView() {
       </div>
 
       {vm.projetosErro && <FeedbackMessage message={vm.projetosErro.message} />}
-      {sucesso && <FeedbackMessage tone="success" message={sucesso} />}
+      {vm.sucesso && <FeedbackMessage tone="success" message={vm.sucesso} />}
 
       {!projeto ? (
         !vm.projetosLoading && !vm.projetosErro && (
@@ -365,7 +294,7 @@ export default function AssinaturasView() {
           projetoNome={projeto.tituloProjeto}
           sending={vm.sending}
           serverError={vm.sendError}
-          onSubmit={enviar}
+          onSubmit={vm.enviar}
           onClose={() => setModal(false)}
           onClearError={vm.limparErroEnvio}
         />

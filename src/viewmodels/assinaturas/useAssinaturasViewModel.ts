@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { enviarContrato, listarAssinaturas, listarProjetos } from "@/api/assinaturas";
 import type { AssinaturaContrato, AssinaturaSignatarioRequest, ProjetoResumo } from "@/models/Assinatura";
+import { getPerfilAtual } from "@/api/auth";
 import { traduzirErro, type ErroApi } from "@/utils/assinaturaForm";
 
 export function useAssinaturasViewModel() {
+  const isAdmin = getPerfilAtual() === "ADMIN" || import.meta.env.VITE_USE_MOCK === "true";
+  const [sucesso, setSucesso] = useState("");
   const [projetos, setProjetos] = useState<ProjetoResumo[]>([]);
   const [projetosErro, setProjetosErro] = useState<ErroApi | null>(null);
   const [projetosLoading, setProjetosLoading] = useState(true);
@@ -43,7 +46,7 @@ export function useAssinaturasViewModel() {
     }
   }, []);
 
-  useEffect(() => { void carregar(projetoId); }, [projetoId, carregar]);
+  useEffect(() => { setSucesso(""); void carregar(projetoId); }, [projetoId, carregar]);
 
   const atualizar = useCallback(() => carregar(projetoId), [carregar, projetoId]);
 
@@ -54,6 +57,7 @@ export function useAssinaturasViewModel() {
     setSendError(null);
     try {
       await enviarContrato(projetoId, arquivo, signatarios);
+      setSucesso("Contrato enviado para assinatura com sucesso.");
       await carregar(projetoId);
       return true;
     } catch (e) {
@@ -66,10 +70,11 @@ export function useAssinaturasViewModel() {
   }, [projetoId, carregar]);
 
   const limparErroEnvio = useCallback(() => setSendError(null), []);
+  const prepararEnvio = useCallback(() => { setSucesso(""); setSendError(null); }, []);
 
   return {
     projetos, projetosErro, projetosLoading, projetoId, setProjetoId,
     assinaturas, loading, error, atualizar,
-    sending, sendError, enviar, limparErroEnvio,
+    isAdmin, sucesso, sending, sendError, enviar, limparErroEnvio, prepararEnvio,
   } as const;
 }
