@@ -13,6 +13,7 @@ import SimulacaoView from "@/views/simulacao/SimulacaoView";
 import FinanceiroView from "@/views/financeiro/FinanceiroView";
 import AdminChatView from "@/views/chatbot/AdminChatView";
 import FunilView from "@/views/funil/FunilView";
+import AssinaturasView from "@/views/assinaturas/AssinaturasView";
 import { obterFunil, type CardFunil } from "@/api/funil";
 import ClienteChatView from "@/views/chatbot/ClienteChatView";
 import ClienteAgendamentosView from "@/views/calendario/ClienteAgendamentosView";
@@ -70,6 +71,7 @@ type Screen =
   | "simulacao"
   | "tabela-precos"
   | "rastreabilidade"
+  | "contratos"
   | "descarte"
   | "usuarios-admin"
   | "configuracoes";
@@ -1868,6 +1870,7 @@ const navItems: { id: Screen; label: string; icon: React.ReactNode }[] = [
   { id: "simulacao", label: "Simulação de Ambiente", icon: <Icon.Layers /> },
   { id: "tabela-precos", label: "Tabela de Preços", icon: <Icon.Tag /> },
   { id: "rastreabilidade", label: "Rastreabilidade", icon: <Icon.Trend /> },
+  { id: "contratos", label: "Contratos", icon: <Icon.Layers /> },
   { id: "descarte", label: "Mapa de Descarte", icon: <Icon.Map /> },
   { id: "usuarios-admin", label: "Administradores", icon: <Icon.Users /> },
   { id: "configuracoes", label: "Configurações da Conta", icon: <Icon.Settings /> },
@@ -1886,6 +1889,7 @@ function PlatformShell({ screen, onNav }: { screen: Screen; onNav: (s: Screen) =
       case "simulacao": return <Simulacao onRegistrarRastreabilidade={(dados) => { setRascunhoRastreabilidade(dados); onNav("rastreabilidade"); }} />;
       case "tabela-precos": return <TabelaPrecos />;
       case "rastreabilidade": return <Rastreabilidade rascunho={rascunhoRastreabilidade} onConsumirRascunho={() => setRascunhoRastreabilidade(null)} />;
+      case "contratos": return <AssinaturasView />;
       case "descarte": return <MapaDescarte />;
       case "usuarios-admin": return <UsuariosAdmin />;
       case "configuracoes": return <ConfiguracoesConta />;
@@ -3789,7 +3793,7 @@ function ConfiguracoesConta() {
 }
 
 // ─── ROOT ─────────────────────────────────────────────────────────────────────
-const platformScreens: Screen[] = ["funil","financeiro","calendario","chatbot","simulacao","tabela-precos","rastreabilidade","descarte","usuarios-admin","configuracoes"];
+const platformScreens: Screen[] = ["funil","financeiro","calendario","chatbot","simulacao","tabela-precos","rastreabilidade","contratos","descarte","usuarios-admin","configuracoes"];
 
 export default function App() {
   const [perfil, setPerfil] = useState(() => getPerfilAtual());
