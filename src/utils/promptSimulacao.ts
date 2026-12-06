@@ -70,12 +70,19 @@ export function montarPromptSimulacao(
   descricaoLivre: string
 ): string {
   const linhas: string[] = [
-    "Redesenhe o ambiente da foto anexada aplicando um projeto de marcenaria",
-    "sob medida da BW Arquitetura e Marcenaria, mantendo a perspectiva, a",
-    "iluminação e a estrutura do cômodo original e inserindo os móveis descritos",
-    "abaixo de forma realista e integrada ao espaço.",
+    "EDIÇÃO DA FOTO DE REFERÊNCIA — não crie um ambiente novo nem ignore a imagem enviada.",
+    "Gere uma nova imagem fotorrealista a partir da foto original do cômodo, como se",
+    "o projeto de marcenaria tivesse sido instalado fisicamente naquele mesmo local.",
+    "Use a foto como referência visual obrigatória para o enquadramento e a composição:",
+    "preserve o mesmo ponto de vista, perspectiva, proporções, paredes, piso, teto,",
+    "portas, janelas, aberturas e elementos existentes não mencionados no projeto.",
+    "Não estique, gire, recorte, espelhe ou distorça o cômodo e seus objetos.",
+    "Não substitua a arquitetura nem invente outro espaço. Altere somente o necessário",
+    "para inserir ou adaptar os móveis planejados pedidos, respeitando escala, posição,",
+    "luz, sombras e materiais da foto. Recrie a cena com a marcenaria integrada à foto,",
+    "não apenas sobreponha um desenho ou devolva a imagem original sem mudanças.",
     "",
-    "Características do projeto:",
+    "Características da marcenaria a inserir:",
     ...descreverProjeto(params).map((p) => `- ${p}`),
   ];
 
@@ -86,13 +93,14 @@ export function montarPromptSimulacao(
 
   const desejo = descricaoLivre?.trim();
   if (desejo) {
-    linhas.push("", "O que o cliente gostaria de ver:", desejo);
+    linhas.push("", "Preferências adicionais do cliente (sem alterar a arquitetura da foto):", desejo);
   }
 
   linhas.push(
     "",
-    "Resultado esperado: fotorrealista, alta qualidade, materiais e acabamentos",
-    "condizentes com o descrito, sem textos ou marca d'água na imagem."
+    "Resultado: uma nova fotografia coerente com a imagem enviada, preservando o",
+    "ambiente reconhecível, com móveis e acabamentos realistas. Sem desenho técnico,",
+    "textos, marcas d'água ou mudanças fora do escopo da marcenaria."
   );
 
   return linhas.join("\n");

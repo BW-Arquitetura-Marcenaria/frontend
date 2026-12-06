@@ -397,18 +397,17 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
  *
  * Envs (defina em `.env`, fora do git):
  *   VITE_FLUX_API_KEY  — chave de API do recurso Foundry (obrigatória para a API real)
- *   VITE_FLUX_ENDPOINT — endpoint completo (opcional; há um padrão abaixo)
+ *   VITE_FLUX_ENDPOINT — endpoint completo do modelo (obrigatório; varia por recurso)
  *   VITE_FLUX_MODEL    — nome do modelo (opcional; padrão "FLUX.2-flex")
  *
  * Sem `VITE_FLUX_API_KEY`, o middleware entra em modo mock e devolve a própria
- * imagem enviada, permitindo validar o fluxo do frontend sem gastar API.
+ * imagem enviada, permitindo validar o fluxo do frontend sem gastar API. Com a
+ * chave definida, `VITE_FLUX_ENDPOINT` também passa a ser obrigatório.
  */
 function fluxSimulacaoFoundry(env: Record<string, string>): Plugin {
   const ROUTE = '/v1/simulacao/flux'
   const CHAVE = env.VITE_FLUX_API_KEY?.trim()
-  const ENDPOINT =
-    env.VITE_FLUX_ENDPOINT?.trim() ||
-    'https://FoundryGBAlvesm.services.ai.azure.com/providers/blackforestlabs/v1/flux-2-flex?api-version=preview'
+  const ENDPOINT = env.VITE_FLUX_ENDPOINT?.trim()
   const MODELO = env.VITE_FLUX_MODEL?.trim() || 'FLUX.2-flex'
 
   const DIMENSOES: Record<string, { width: number; height: number }> = {
@@ -461,13 +460,21 @@ function fluxSimulacaoFoundry(env: Record<string, string>): Plugin {
         if (!prompt || typeof prompt !== 'string') {
           return responder(res, 400, { message: 'Campo "prompt" é obrigatório.' })
         }
+        // O Foundry espera o base64 puro no campo input_image, sem o prefixo da data URL.
+        if (typeof imagemBase64 !== 'string' || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(imagemBase64)) {
+          return responder(res, 400, { message: 'Anexe uma foto válida (JPG, PNG ou WEBP) para editar.' })
+        }
+        const imagemReferencia = imagemBase64.slice(imagemBase64.indexOf(',') + 1)
 
         // Modo mock: sem chave configurada, devolve a própria imagem enviada.
         if (!CHAVE) {
-          if (!imagemBase64) {
-            return responder(res, 400, { message: 'Campo "imagemBase64" é obrigatório.' })
-          }
           return responder(res, 200, { imagemUrl: imagemBase64, modelo: `${MODELO}-mock` })
+        }
+
+        if (!ENDPOINT) {
+          return responder(res, 500, {
+            message: 'Defina VITE_FLUX_ENDPOINT no .env com o endpoint do modelo Foundry.',
+          })
         }
 
         const dim = DIMENSOES[aspectRatio as string] ?? DIMENSOES['1:1']
@@ -481,9 +488,10 @@ function fluxSimulacaoFoundry(env: Record<string, string>): Plugin {
             body: JSON.stringify({
               prompt,
               model: MODELO,
+              input_image: imagemReferencia,
               width: dim.width,
               height: dim.height,
-              n: 1,
+              output_format: 'png',
             }),
           })
 
@@ -496,15 +504,17 @@ function fluxSimulacaoFoundry(env: Record<string, string>): Plugin {
           }
 
           const dados = JSON.parse(texto)
-          const b64 = dados?.data?.[0]?.b64_json
-          if (!b64) {
+          const imagem = dados?.data?.[0]?.b64_json ?? dados?.data?.[0]?.url ?? dados?.result?.sample
+          if (!imagem || typeof imagem !== 'string') {
             return responder(res, 502, {
-              message: 'Resposta do Foundry sem imagem (data[0].b64_json).',
+              message: 'Resposta do Foundry sem imagem.',
               detalhe: texto.slice(0, 800),
             })
           }
           return responder(res, 200, {
-            imagemUrl: `data:image/png;base64,${b64}`,
+            imagemUrl: imagem.startsWith('http') || imagem.startsWith('data:')
+              ? imagem
+              : `data:image/png;base64,${imagem}`,
             modelo: MODELO,
           })
         } catch (err) {

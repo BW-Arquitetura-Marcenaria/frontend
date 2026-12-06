@@ -569,6 +569,9 @@ export function useSimulacaoViewModel() {
       try {
         const img = await carregarFoto(file);
         setFoto(img.dataUrl);
+        setImagemIa(null);
+        setErroIa(null);
+        setModoVisualizacao((m) => (m === "ia" ? "foto" : m));
         avisar("Foto do local anexada à ficha.");
       } catch (err) {
         setErro(err instanceof Error ? err.message : "Erro ao carregar foto.");
@@ -579,7 +582,9 @@ export function useSimulacaoViewModel() {
 
   const removerFoto = useCallback(() => {
     setFoto(null);
-    setModoVisualizacao((m) => (m === "foto" ? "3d" : m));
+    setImagemIa(null);
+    setErroIa(null);
+    setModoVisualizacao((m) => (m === "foto" || m === "ia" ? "3d" : m));
   }, []);
 
   const gerarSimulacaoIa = useCallback(async () => {
@@ -639,6 +644,9 @@ export function useSimulacaoViewModel() {
     (projeto: ProjetoSimulacao) => {
       setParams(projeto.params);
       setFoto(projeto.foto ?? null);
+      setImagemIa(null);
+      setErroIa(null);
+      setModoVisualizacao("3d");
       setProjetoAtualId(projeto.id);
       setPersonalizado(true);
       setSelecionado(null);
