@@ -9,7 +9,9 @@ import {
   larguraLinha,
 } from "@/models/Simulacao";
 import type { TipoModulo } from "@/models/Simulacao";
+import { FLUX_ASPECT_RATIOS } from "@/models/SimulacaoIa";
 import { gerarSvgProjeto } from "@/utils/desenhoMarcenaria";
+import { baixarImagem } from "@/utils/imagem";
 import { useSimulacaoViewModel } from "@/viewmodels/simulacao/useSimulacaoViewModel";
 import type { RascunhoRastreabilidade } from "@/views/rastreabilidade/RastreabilidadeView";
 
@@ -91,7 +93,7 @@ export default function SimulacaoView({
   onRegistrarRastreabilidade?: (dados: RascunhoRastreabilidade) => void;
 }) {
   const vm = useSimulacaoViewModel();
-  const [aba, setAba] = useState<"projeto" | "salvos">("projeto");
+  const [aba, setAba] = useState<"projeto" | "ia" | "salvos">("projeto");
   const [indicadorArrasto, setIndicadorArrasto] = useState<string | null>(null);
   const [editandoNome, setEditandoNome] = useState(false);
   const [nomeTemp, setNomeTemp] = useState("");
@@ -355,6 +357,12 @@ export default function SimulacaoView({
     }))
   );
 
+  const mudarAba = (proximaAba: "projeto" | "ia" | "salvos") => {
+    setAba(proximaAba);
+    if (proximaAba === "ia") vm.setModoVisualizacao(vm.imagemIa ? "ia" : "foto");
+    if (proximaAba === "projeto" && vm.modoVisualizacao === "ia") vm.setModoVisualizacao("3d");
+  };
+
   return (
     <div className="flex flex-col gap-3 sm:h-full sm:min-h-0">
       {/* Cabeçalho simples */}
@@ -364,7 +372,7 @@ export default function SimulacaoView({
             Simulação de Ambiente
           </h2>
           <p className="text-xs text-[#7C7367]">
-            Configure medidas e acabamentos ou clique no desenho para editar cada peça.
+            Monte o projeto na simulação ou gere uma versão com IA a partir da foto do local.
           </p>
         </div>
 
@@ -372,15 +380,16 @@ export default function SimulacaoView({
           role="tablist"
           aria-label="Seções da simulação"
           onKeyDown={(e) => {
+            const abas = ["projeto", "ia", "salvos"] as const;
+            const indice = abas.indexOf(aba);
             const proximaAba =
-              e.key === "ArrowRight" || e.key === "End"
-                ? "salvos"
-                : e.key === "ArrowLeft" || e.key === "Home"
-                  ? "projeto"
-                  : null;
+              e.key === "ArrowRight" ? abas[(indice + 1) % abas.length]
+                : e.key === "ArrowLeft" ? abas[(indice + abas.length - 1) % abas.length]
+                  : e.key === "End" ? "salvos"
+                    : e.key === "Home" ? "projeto" : null;
             if (!proximaAba) return;
             e.preventDefault();
-            setAba(proximaAba);
+            mudarAba(proximaAba);
             document.getElementById(`simulacao-aba-${proximaAba}`)?.focus();
           }}
           className="flex items-center gap-1 rounded-xl border border-[#DDD6CA] bg-[#F4F0E8] p-1"
@@ -392,14 +401,30 @@ export default function SimulacaoView({
             aria-selected={aba === "projeto"}
             aria-controls="simulacao-painel-projeto"
             tabIndex={aba === "projeto" ? 0 : -1}
-            onClick={() => setAba("projeto")}
+            onClick={() => mudarAba("projeto")}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
               aba === "projeto"
                 ? "bg-[#1B1A18] text-[#FAF8F4] shadow-sm"
                 : "text-[#5C5449] hover:text-[#1B1A18]"
             }`}
           >
-            Projeto
+            Simulação
+          </button>
+          <button
+            type="button"
+            id="simulacao-aba-ia"
+            role="tab"
+            aria-selected={aba === "ia"}
+            aria-controls="simulacao-painel-ia"
+            tabIndex={aba === "ia" ? 0 : -1}
+            onClick={() => mudarAba("ia")}
+            className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
+              aba === "ia"
+                ? "bg-[#8A6B3E] text-white shadow-sm"
+                : "text-[#5C5449] hover:text-[#1B1A18]"
+            }`}
+          >
+            Com IA (Flux)
           </button>
           <button
             type="button"
@@ -408,7 +433,7 @@ export default function SimulacaoView({
             aria-selected={aba === "salvos"}
             aria-controls="simulacao-painel-salvos"
             tabIndex={aba === "salvos" ? 0 : -1}
-            onClick={() => setAba("salvos")}
+            onClick={() => mudarAba("salvos")}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
               aba === "salvos"
                 ? "bg-[#1B1A18] text-[#FAF8F4] shadow-sm"
@@ -445,8 +470,8 @@ export default function SimulacaoView({
         </div>
       )}
 
-      {aba === "projeto" ? (
-        <div id="simulacao-painel-projeto" role="tabpanel" aria-labelledby="simulacao-aba-projeto" className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-3">
+      {aba !== "salvos" ? (
+        <div id={`simulacao-painel-${aba}`} role="tabpanel" aria-labelledby={`simulacao-aba-${aba}`} className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-3">
           {/* Painel de configuração */}
           <aside className="rounded-xl border border-[#E5DEC9] bg-white p-4 overflow-y-auto space-y-3.5 sm:min-h-0">
             {/* Cliente */}
@@ -662,8 +687,11 @@ export default function SimulacaoView({
               )}
             </div>
 
-            {/* Foto opcional do local */}
+            {/* Foto do local compartilhada entre simulação e IA */}
             <div className="border-t border-[#EFEAE0] pt-3">
+              <p className="mb-2 text-[11px] text-[#7C7367]">
+                {aba === "ia" ? "Foto obrigatória para gerar com IA." : "Foto opcional para o projeto."}
+              </p>
               {vm.foto ? (
                 <div className="flex items-center gap-2.5 rounded-lg border border-[#E5DEC9] bg-[#FAF8F4] p-2">
                   <img
@@ -686,7 +714,7 @@ export default function SimulacaoView({
                 </div>
               ) : (
                 <label className="flex items-center justify-center rounded-lg border border-dashed border-[#CFC6B8] bg-[#FAF8F4] py-2 px-3 text-xs font-medium text-[#5C5449] cursor-pointer hover:border-[#B08D57] hover:text-[#1B1A18] transition">
-                  + Foto do local ou esboço (opcional)
+                  {aba === "ia" ? "+ Foto do ambiente para IA" : "+ Foto do local ou esboço (opcional)"}
                   <input
                     aria-label="Anexar foto do local ou esboço"
                     type="file"
@@ -702,7 +730,72 @@ export default function SimulacaoView({
               )}
             </div>
 
+            {aba === "ia" && (
+              <div className="border-t border-[#EFEAE0] pt-3 space-y-2.5 text-xs">
+                <h3 className="font-semibold text-[#1B1A18]">Gerar sobre a foto com IA</h3>
+                <p className="text-[11px] leading-relaxed text-[#7C7367]">
+                  A foto é a referência obrigatória: a IA mantém o ambiente e insere
+                  a marcenaria configurada acima. O resultado não substitui a simulação técnica.
+                </p>
+                <div>
+                  <label htmlFor="simulacao-descricao-ia" className={LABEL_CLS}>Descreva o que você gostaria</label>
+                  <textarea
+                    id="simulacao-descricao-ia"
+                    rows={3}
+                    placeholder="Ex.: deixar a cozinha mais clara, com madeira freijó e bancada de quartzo branco"
+                    className={INPUT_CLS + " resize-none"}
+                    value={vm.descricaoIa}
+                    onChange={(e) => vm.setDescricaoIa(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="simulacao-formato-ia" className={LABEL_CLS}>Formato da imagem</label>
+                  <select
+                    id="simulacao-formato-ia"
+                    className={INPUT_CLS}
+                    value={vm.aspectRatioIa}
+                    onChange={(e) =>
+                      vm.setAspectRatioIa(e.target.value as typeof vm.aspectRatioIa)
+                    }
+                  >
+                    {FLUX_ASPECT_RATIOS.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                {vm.erroIa && (
+                  <div className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] text-red-800">
+                    {vm.erroIa}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void vm.gerarSimulacaoIa()}
+                  disabled={vm.gerandoIa || !vm.foto}
+                  className={`w-full rounded-lg py-2.5 text-xs font-semibold transition ${
+                    !vm.foto || vm.gerandoIa
+                      ? "cursor-not-allowed bg-[#E5DEC9] text-[#A79E8F]"
+                      : "bg-[#8A6B3E] text-white hover:bg-[#74592F]"
+                  }`}
+                >
+                  {vm.gerandoIa
+                    ? "Gerando com IA..."
+                    : vm.imagemIa
+                    ? "Gerar novamente"
+                    : "Gerar com IA (Flux)"}
+                </button>
+                {!vm.foto && (
+                  <p className="text-[11px] text-[#A79E8F]">
+                    Anexe uma foto do local para habilitar a geração.
+                  </p>
+                )}
+              </div>
+            )}
+
             {/* Observações recolhidas por padrão */}
+            {aba === "projeto" && (
             <details className="border-t border-[#EFEAE0] pt-2.5 text-xs">
               <summary className="cursor-pointer font-medium text-[#7C7367] hover:text-[#1B1A18] select-none">
                 Observação e prazo no PDF
@@ -755,6 +848,7 @@ export default function SimulacaoView({
                 </div>
               </div>
             </details>
+            )}
           </aside>
 
           {/* Palco visual + barra de ações */}
@@ -762,6 +856,8 @@ export default function SimulacaoView({
             <div className="flex-1 min-h-[340px] sm:min-h-0 flex flex-col rounded-xl border border-[#E5DEC9] bg-white overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEAE0] bg-[#FAF8F4] px-3.5 py-2 shrink-0">
                 <div role="group" aria-label="Modo de visualização" className="flex items-center gap-1.5">
+                  {aba === "projeto" && (
+                  <>
                   <button
                     type="button"
                     aria-pressed={vm.modoVisualizacao === "3d"}
@@ -786,6 +882,8 @@ export default function SimulacaoView({
                   >
                     Medidas (Técnico)
                   </button>
+                  </>
+                  )}
                   {vm.foto && (
                     <button
                       type="button"
@@ -800,9 +898,22 @@ export default function SimulacaoView({
                       Foto / Esboço
                     </button>
                   )}
+                  {aba === "ia" && vm.imagemIa && (
+                    <button
+                      type="button"
+                      onClick={() => vm.setModoVisualizacao("ia")}
+                      className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
+                        vm.modoVisualizacao === "ia"
+                          ? "bg-[#8A6B3E] text-white"
+                          : "bg-white border border-[#DDD6CA] text-[#4A443B] hover:border-[#B08D57]"
+                      }`}
+                    >
+                      IA (Flux)
+                    </button>
+                  )}
                 </div>
 
-                {pecas.length > 0 && (
+                {aba === "projeto" && pecas.length > 0 && (
                   <label className="flex items-center gap-1.5 text-xs font-medium text-[#4A443B]">
                     Selecionar peça
                     <select
@@ -827,6 +938,7 @@ export default function SimulacaoView({
                   </label>
                 )}
 
+                {aba === "projeto" && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
@@ -874,18 +986,39 @@ export default function SimulacaoView({
                     {vm.params.larguraParedeCm} × {vm.params.peDireitoCm} cm
                   </span>
                 </div>
+                )}
               </div>
 
               <div className="relative flex-1 min-h-0 bg-[#FBFAF7] p-3 flex items-center justify-center overflow-hidden select-none">
                 <p id="simulacao-instrucoes-desenho" className="sr-only">
                   Selecione uma peça no campo acima para editá-la com o teclado. Também é possível selecionar, mover e redimensionar peças diretamente no desenho com o ponteiro.
                 </p>
-                {vm.modoVisualizacao === "foto" && vm.foto ? (
+                {aba === "ia" && !vm.foto ? (
+                  <p className="max-w-xs text-center text-sm text-[#7C7367]">
+                    Anexe uma foto do ambiente para gerar uma nova imagem com IA.
+                  </p>
+                ) : vm.modoVisualizacao === "foto" && vm.foto ? (
                   <img
                     src={vm.foto}
                     alt="Foto do local"
                     className="max-h-full max-w-full rounded-lg object-contain shadow-md"
                   />
+                ) : vm.modoVisualizacao === "ia" && vm.imagemIa ? (
+                  <div className="relative flex h-full w-full items-center justify-center">
+                    <img
+                      src={vm.imagemIa}
+                      alt="Simulação gerada por IA"
+                      className="max-h-full max-w-full rounded-lg object-contain shadow-md"
+                    />
+                    <div className="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-[#8A6B3E]/90 backdrop-blur px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-white">
+                      Gerado por IA · Flux
+                    </div>
+                    {vm.gerandoIa && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-white/60">
+                        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#8A6B3E] border-t-transparent" />
+                      </div>
+                    )}
+                  </div>
                 ) : (
                   <>
                     <div
@@ -1156,7 +1289,9 @@ export default function SimulacaoView({
             {/* Barra de ações técnica (sem preço) */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[#E5DEC9] bg-white px-4 py-2.5 shrink-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5C5449]">
-                {editandoNome ? (
+                {aba === "ia" ? (
+                  <span className="font-semibold text-[#1B1A18]">Edição da foto com IA · Flux</span>
+                ) : editandoNome ? (
                   <input
                     type="text"
                     autoFocus
@@ -1192,6 +1327,8 @@ export default function SimulacaoView({
                     {vm.params.ambienteNome || "Projeto sob medida"} ✎
                   </button>
                 )}
+                {aba === "projeto" && (
+                <>
                 <span className="text-[#CFC6B8]">·</span>
                 <span>
                   {vm.totalModulos > 0 ? `${vm.totalModulos} módulos` : "Sob medida"}
@@ -1218,9 +1355,22 @@ export default function SimulacaoView({
                       : "Registrar na Rastreabilidade →"}
                   </button>
                 )}
+                </>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
+                {aba === "ia" && vm.imagemIa && (
+                  <button
+                    type="button"
+                    onClick={() => void baixarImagem(vm.imagemIa!, "simulacao-ia-flux.png")}
+                    className="rounded-lg border border-[#E5DEC9] bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#8A6B3E] hover:border-[#B08D57] transition"
+                  >
+                    Baixar IA
+                  </button>
+                )}
+                {aba === "projeto" && (
+                <>
                 <button
                   type="button"
                   onClick={vm.exportarPropostaPdf}
@@ -1250,6 +1400,8 @@ export default function SimulacaoView({
                 >
                   Salvar
                 </button>
+                </>
+                )}
               </div>
             </div>
           </section>
@@ -1299,7 +1451,7 @@ export default function SimulacaoView({
                           type="button"
                           onClick={() => {
                             vm.carregarDoHistorico(proj);
-                            setAba("projeto");
+                            mudarAba("projeto");
                           }}
                           className="flex-1 rounded-lg bg-[#1B1A18] py-1.5 text-xs font-semibold text-white hover:bg-[#32302C]"
                         >
