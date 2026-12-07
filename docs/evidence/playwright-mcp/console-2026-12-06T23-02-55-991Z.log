@@ -1,0 +1,35 @@
+[    1083ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8443/node_modules/.vite/deps/react-dom_client.js?v=effdf160:15805
+[    1668ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8443/favicon.ico:1
+[   14640ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8443/:1
+[   80564ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[   80567ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  146670ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/financeiros/kpis:1
+[  146671ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/financeiros/receitas-despesas-mensal?meses=6:1
+[  146671ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/financeiros?page=0&size=10&sort=id,DESC:1
+[  146671ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/financeiros/kpis:1
+[  146672ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/financeiros/receitas-despesas-mensal?meses=6:1
+[  146672ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/financeiros?page=0&size=10&sort=id,DESC:1
+[  148305ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  148306ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  149907ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/chat/conversas:1
+[  149909ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/chat/conversas:1
+[  151527ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  151527ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  154729ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  154730ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  157912ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/administradores:1
+[  157912ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/administradores:1
+[  159492ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/conta:1
+[  159494ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/conta:1
+[  167600ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  167601ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  483283ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  483284ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  857795ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[  857796ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[ 1069247ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8443/:1
+[ 1129210ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8443/:1
+[ 1206952ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[ 1206954ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[ 1448786ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1
+[ 1448787ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4000/v1/admin/funil:1

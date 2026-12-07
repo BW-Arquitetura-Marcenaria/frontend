@@ -1,0 +1,73 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [active] [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Administradores
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e1031]:
+            - generic [ref=e1032]:
+              - generic [ref=e1033]:
+                - generic [ref=e1034]: Acesso interno
+                - heading "Administradores" [level=1] [ref=e1035]
+                - paragraph [ref=e1036]: Gerencie quem pode acessar a operação BW. Cada acesso administrativo é pessoal e identificado por CPF.
+              - generic [ref=e1037]: 0 acessos ativos
+            - generic [ref=e1040]:
+              - generic [ref=e1041]:
+                - generic [ref=e1043]:
+                  - heading "Equipe com acesso" [level=2] [ref=e1044]
+                  - paragraph [ref=e1045]: Acesso é liberado individualmente por convite no e-mail e pode ser desativado a qualquer momento.
+                - alert [ref=e1046]:
+                  - text: Não foi possível carregar os administradores. Verifique a conexão e tente novamente.
+                  - button "Tentar novamente" [ref=e1047] [cursor=pointer]
+              - complementary [ref=e1048]:
+                - generic [ref=e1049]:
+                  - generic [ref=e1050]: Novo acesso
+                  - heading "Adicionar administrador" [level=2] [ref=e1051]
+                  - paragraph [ref=e1052]: O cadastro administrativo aceita somente CPF. Um e-mail será enviado para a pessoa aceitar ou recusar o convite.
+                - generic [ref=e1053]:
+                  - generic [ref=e1054]:
+                    - generic [ref=e1055]: Nome completo
+                    - textbox "Nome completo" [ref=e1056]:
+                      - /placeholder: Nome e sobrenome
+                  - generic [ref=e1057]:
+                    - generic [ref=e1058]: E-mail profissional
+                    - textbox "E-mail profissional" [ref=e1059]:
+                      - /placeholder: nome@empresa.com
+                  - generic [ref=e1060]:
+                    - generic [ref=e1061]: CPF
+                    - textbox "CPF CPF é obrigatório para vincular uma pessoa ao acesso interno." [ref=e1062]:
+                      - /placeholder: 000.000.000-00
+                    - generic [ref=e1063]: CPF é obrigatório para vincular uma pessoa ao acesso interno.
+                  - button "Enviar convite ↗" [ref=e1064] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

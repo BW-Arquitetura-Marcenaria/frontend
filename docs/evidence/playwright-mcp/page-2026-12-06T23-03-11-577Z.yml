@@ -1,0 +1,49 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e259]:
+      - img "Projeto de marcenaria BW" [ref=e260]
+      - generic [ref=e262]:
+        - button "← Voltar ao site" [ref=e263] [cursor=pointer]:
+          - generic [ref=e264]: ←
+          - text: Voltar ao site
+        - generic [ref=e265]: Área do cliente
+        - heading [level=1] [ref=e267]:
+          - text: Bem-vindo
+          - emphasis [ref=e268]: de volta.
+      - generic [ref=e270]:
+        - generic [ref=e271]:
+          - img "BW Arquitetura e Marcenaria" [ref=e272]
+          - generic [ref=e273]: Portal do cliente
+        - generic [ref=e274]:
+          - heading "Entrar" [level=2] [ref=e275]
+          - paragraph [ref=e276]: Selecione o tipo de cadastro
+        - generic [ref=e277]:
+          - button "Pessoa Física" [ref=e278] [cursor=pointer]
+          - button "Pessoa Jurídica" [ref=e279] [cursor=pointer]
+        - generic [ref=e280]:
+          - generic [ref=e281]:
+            - generic [ref=e282]: E-mail
+            - textbox "seu@email.com" [ref=e283]
+          - generic [ref=e284]:
+            - generic [ref=e285]: Senha
+            - generic [ref=e286]:
+              - textbox "••••••••" [ref=e287]
+              - button "Mostrar senha" [ref=e288] [cursor=pointer]
+            - link "Esqueci minha senha" [ref=e290] [cursor=pointer]:
+              - /url: "#"
+          - button "Entrar ›" [ref=e291] [cursor=pointer]:
+            - text: Entrar
+            - generic [ref=e292]: ›
+        - paragraph [ref=e294]:
+          - text: Sem conta?
+          - button "Criar agora" [ref=e295] [cursor=pointer]
+        - button "Acesso interno — Equipe BW ↗" [ref=e297] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

@@ -1,0 +1,57 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [active] [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Configurações da Conta
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e1065]:
+            - generic [ref=e1067]:
+              - generic [ref=e1068]: Conta BW
+              - heading "Informações da conta" [level=1] [ref=e1069]
+              - paragraph [ref=e1070]: Consulte e atualize os dados da empresa, endereço e senha de acesso à plataforma.
+            - generic [ref=e1071]:
+              - complementary [ref=e1072]:
+                - generic [ref=e1073]:
+                  - generic [ref=e1074]: BW
+                  - generic [ref=e1075]:
+                    - generic [ref=e1076]: BW Arquitetura
+                    - generic [ref=e1077]: Conta administrativa
+                - generic [ref=e1078]:
+                  - button "Dados da empresa" [ref=e1079] [cursor=pointer]
+                  - button "Endereço" [ref=e1082] [cursor=pointer]
+                  - button "Segurança" [ref=e1085] [cursor=pointer]
+              - alert [ref=e1089]:
+                - text: Não foi possível acessar a conta. Verifique a conexão e tente novamente.
+                - button "Tentar novamente" [ref=e1090] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

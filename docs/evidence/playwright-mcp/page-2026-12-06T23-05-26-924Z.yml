@@ -1,0 +1,58 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [active] [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Chatbot IA
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e585]:
+            - complementary "Conversas com clientes" [ref=e586]:
+              - generic [ref=e587]:
+                - heading "Mensagens" [level=2] [ref=e588]
+                - paragraph [ref=e589]: Leads & Clientes
+              - alert [ref=e591]:
+                - text: Não foi possível carregar as conversas.
+                - button "Tentar novamente" [ref=e592] [cursor=pointer]
+            - region "Atendimento do cliente" [ref=e593]:
+              - generic [ref=e595]:
+                - generic [ref=e596]: —
+                - generic [ref=e597]:
+                  - heading "Selecione uma conversa" [level=2] [ref=e598]
+                  - paragraph [ref=e599]: Atendimento BW
+              - generic [ref=e601]:
+                - generic [ref=e602]:
+                  - textbox "Mensagem para o cliente" [disabled] [ref=e603]:
+                    - /placeholder: Digite sua mensagem para o cliente...
+                  - button "Enviar mensagem" [disabled] [ref=e604]: Enviar
+                - paragraph [ref=e605]: 0/2000
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

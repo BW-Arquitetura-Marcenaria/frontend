@@ -1,0 +1,148 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [active] [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Calendário
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e422]:
+            - generic [ref=e423]:
+              - generic [ref=e424]:
+                - generic [ref=e425]:
+                  - heading "Calendário de Entregas e Agendamentos" [level=1] [ref=e426]
+                  - paragraph [ref=e427]: Integrado ao Google Calendar — aprove solicitações de clientes ou crie agendamentos diretamente
+                - generic [ref=e428]:
+                  - button "↻ Atualizar" [ref=e429] [cursor=pointer]
+                  - button "+ Solicitação de Cliente" [ref=e430] [cursor=pointer]
+                  - button "+ Agendar (Admin)" [ref=e431] [cursor=pointer]
+              - generic [ref=e432]:
+                - generic [ref=e433]:
+                  - button "Agenda Mensal 5" [ref=e434] [cursor=pointer]:
+                    - generic [ref=e435]: Agenda Mensal
+                    - generic [ref=e436]: "5"
+                  - button "Solicitações Pendentes 2" [ref=e437] [cursor=pointer]:
+                    - generic [ref=e438]: Solicitações Pendentes
+                    - generic [ref=e439]: "2"
+                  - button "Google Calendar Conectado" [ref=e441] [cursor=pointer]:
+                    - generic [ref=e443]: Google Calendar
+                    - generic [ref=e444]: Conectado
+                - button "2 solicitação(ões) aguardando aprovação →" [ref=e445] [cursor=pointer]
+            - generic [ref=e448]:
+              - generic [ref=e449]:
+                - generic [ref=e450]:
+                  - button "Hoje" [ref=e451] [cursor=pointer]
+                  - button "Mês anterior" [ref=e452] [cursor=pointer]
+                  - button "Próximo mês" [ref=e455] [cursor=pointer]
+                  - combobox "Mês" [ref=e458]:
+                    - option "Janeiro"
+                    - option "Fevereiro"
+                    - option "Março"
+                    - option "Abril"
+                    - option "Maio"
+                    - option "Junho"
+                    - option "Julho"
+                    - option "Agosto"
+                    - option "Setembro"
+                    - option "Outubro"
+                    - option "Novembro"
+                    - option "Dezembro" [selected]
+                  - spinbutton "Ano" [ref=e459]: "2026"
+                - generic [ref=e460]:
+                  - button "Calendário (5)" [ref=e461] [cursor=pointer]
+                  - button "Aprovados (3)" [ref=e462] [cursor=pointer]
+                  - button "Pendentes (2)" [ref=e463] [cursor=pointer]
+                  - button "Recusados (0)" [ref=e464] [cursor=pointer]
+                  - button "Cancelados (0)" [ref=e465] [cursor=pointer]
+                  - button "Todos (5)" [ref=e466] [cursor=pointer]
+              - generic [ref=e468]:
+                - generic [ref=e469]:
+                  - generic [ref=e470]: Dom
+                  - generic [ref=e471]: Seg
+                  - generic [ref=e472]: Ter
+                  - generic [ref=e473]: Qua
+                  - generic [ref=e474]: Qui
+                  - generic [ref=e475]: Sex
+                  - generic [ref=e476]: Sáb
+                - generic [ref=e477]:
+                  - generic [ref=e480] [cursor=pointer]: "1"
+                  - generic [ref=e483] [cursor=pointer]: "2"
+                  - generic [ref=e486] [cursor=pointer]: "3"
+                  - generic [ref=e489] [cursor=pointer]: "4"
+                  - generic [ref=e492] [cursor=pointer]: "5"
+                  - generic [ref=e495] [cursor=pointer]: 6 · Hoje
+                  - generic [ref=e498] [cursor=pointer]:
+                    - generic [ref=e499]:
+                      - generic [ref=e500]: "7"
+                      - generic [ref=e501]: "1"
+                    - button "⏳ 10:00 Visita Técnica — Camila Furtado" [ref=e502]
+                  - generic [ref=e503] [cursor=pointer]:
+                    - generic [ref=e504]:
+                      - generic [ref=e505]: "8"
+                      - generic [ref=e506]: "1"
+                    - button "⏳ 14:00 Reunião de Briefing — Thiago Cavalcanti" [ref=e507]
+                  - generic [ref=e508] [cursor=pointer]:
+                    - generic [ref=e509]:
+                      - generic [ref=e510]: "9"
+                      - generic [ref=e511]: "1"
+                    - button "G · 09:00 Oliveira — Montagem Estante Sala" [ref=e512]
+                  - generic [ref=e513] [cursor=pointer]: "10"
+                  - generic [ref=e516] [cursor=pointer]:
+                    - generic [ref=e517]:
+                      - generic [ref=e518]: "11"
+                      - generic [ref=e519]: "1"
+                    - button "G · 14:00 Silva — Entrega Cozinha Planejada" [ref=e520]
+                  - generic [ref=e521] [cursor=pointer]: "12"
+                  - generic [ref=e524] [cursor=pointer]:
+                    - generic [ref=e525]:
+                      - generic [ref=e526]: "13"
+                      - generic [ref=e527]: "1"
+                    - button "G · 08:30 Carvalho — Instalação Adega Climatizada" [ref=e528]
+                  - generic [ref=e529] [cursor=pointer]: "14"
+                  - generic [ref=e532] [cursor=pointer]: "15"
+                  - generic [ref=e535] [cursor=pointer]: "16"
+                  - generic [ref=e538] [cursor=pointer]: "17"
+                  - generic [ref=e541] [cursor=pointer]: "18"
+                  - generic [ref=e544] [cursor=pointer]: "19"
+                  - generic [ref=e547] [cursor=pointer]: "20"
+                  - generic [ref=e550] [cursor=pointer]: "21"
+                  - generic [ref=e553] [cursor=pointer]: "22"
+                  - generic [ref=e556] [cursor=pointer]: "23"
+                  - generic [ref=e559] [cursor=pointer]: "24"
+                  - generic [ref=e562] [cursor=pointer]: "25"
+                  - generic [ref=e565] [cursor=pointer]: "26"
+                  - generic [ref=e568] [cursor=pointer]: "27"
+                  - generic [ref=e571] [cursor=pointer]: "28"
+                  - generic [ref=e574] [cursor=pointer]: "29"
+                  - generic [ref=e577] [cursor=pointer]: "30"
+                  - generic [ref=e580] [cursor=pointer]: "31"
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

@@ -1,0 +1,103 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [active] [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Rastreabilidade
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e892]:
+            - generic [ref=e893]:
+              - generic [ref=e894]:
+                - heading "Rastreabilidade de Materiais" [level=1] [ref=e895]
+                - paragraph [ref=e896]: Transparência da origem ao produto final
+              - button "+ Registrar Uso" [ref=e897] [cursor=pointer]
+            - generic [ref=e898]:
+              - generic [ref=e899]: "Filtrar por Projeto:"
+              - combobox [ref=e900]:
+                - option "Todos os Lotes (Estoque Geral)" [selected]
+            - generic [ref=e901]:
+              - generic [ref=e902]:
+                - generic [ref=e903]:
+                  - generic [ref=e904]: Materiais Vinculados
+                  - generic [ref=e905]: 4 reg.
+                - generic [ref=e906]:
+                  - generic [ref=e907]:
+                    - button "LOT-2024-099 Compensado Naval 18mm EcoMadeiras" [ref=e908] [cursor=pointer]:
+                      - generic [ref=e909]: LOT-2024-099
+                      - generic [ref=e910]: Compensado Naval 18mm
+                      - generic [ref=e911]: EcoMadeiras
+                    - button "Excluir LOT-2024-099" [ref=e912] [cursor=pointer]
+                  - generic [ref=e915]:
+                    - button "LOT-2024-061 Pinus Tratado 25mm Pinheiro Madeiras Ltda." [ref=e916] [cursor=pointer]:
+                      - generic [ref=e917]: LOT-2024-061
+                      - generic [ref=e918]: Pinus Tratado 25mm
+                      - generic [ref=e919]: Pinheiro Madeiras Ltda.
+                    - button "Excluir LOT-2024-061" [ref=e920] [cursor=pointer]
+                  - generic [ref=e923]:
+                    - button "LOT-2024-076 Painel Freijó 18mm Madeireira Nobre" [ref=e924] [cursor=pointer]:
+                      - generic [ref=e925]: LOT-2024-076
+                      - generic [ref=e926]: Painel Freijó 18mm
+                      - generic [ref=e927]: Madeireira Nobre
+                    - button "Excluir LOT-2024-076" [ref=e928] [cursor=pointer]
+                  - generic [ref=e931]:
+                    - button "LOT-2024-089 MDF Branco 15mm Pinheiro Madeiras Ltda." [ref=e932] [cursor=pointer]:
+                      - generic [ref=e933]: LOT-2024-089
+                      - generic [ref=e934]: MDF Branco 15mm
+                      - generic [ref=e935]: Pinheiro Madeiras Ltda.
+                    - button "Excluir LOT-2024-089" [ref=e936] [cursor=pointer]
+              - generic [ref=e939]:
+                - generic [ref=e940]:
+                  - generic [ref=e941]:
+                    - generic [ref=e942]: LOT-2024-099
+                    - generic [ref=e943]: Compensado Naval 18mm
+                    - generic [ref=e944]:
+                      - text: "Vinculado a:"
+                      - strong [ref=e945]: Não vinculado
+                  - button "Editar" [ref=e946] [cursor=pointer]
+                - generic [ref=e947]:
+                  - generic [ref=e948]:
+                    - generic [ref=e949]: Origem
+                    - generic [ref=e950]: Manejo Sustentável — Pará, BR
+                  - generic [ref=e951]:
+                    - generic [ref=e952]: Fornecedor
+                    - generic [ref=e953]: EcoMadeiras
+                  - generic [ref=e954]:
+                    - generic [ref=e955]: Certificação
+                    - generic [ref=e956]: IBAMA 2024-PA-1234
+                  - generic [ref=e957]:
+                    - generic [ref=e958]: Volume Utilizado
+                    - generic [ref=e959]: 15 chapas (45m²)
+                  - generic [ref=e960]:
+                    - generic [ref=e961]: Data de Registro
+                    - generic [ref=e962]: 20/08/2024
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

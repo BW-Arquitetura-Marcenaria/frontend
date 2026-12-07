@@ -1,0 +1,76 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [active] [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Financeiro
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e384]:
+            - generic [ref=e385]:
+              - generic [ref=e386]:
+                - heading "Controle Financeiro" [level=1] [ref=e387]
+                - paragraph [ref=e388]: Visão de dezembro de 2026 · pedidos e recebimentos
+              - generic [ref=e389]:
+                - button "Atualizar" [ref=e390] [cursor=pointer]
+                - button "Exportar Excel" [ref=e391] [cursor=pointer]
+                - button "Importar Excel" [ref=e392] [cursor=pointer]
+                - button "+ Novo registro" [ref=e393] [cursor=pointer]
+            - alert [ref=e394]:
+              - text: Não foi possível concluir a operação. Tente novamente.
+              - button "Tentar novamente" [ref=e395] [cursor=pointer]
+            - generic [ref=e396]:
+              - generic [ref=e397]:
+                - paragraph [ref=e398]: Recebido no mês
+                - paragraph [ref=e399]: —
+              - generic [ref=e400]:
+                - paragraph [ref=e401]: Frete no mês
+                - paragraph [ref=e402]: —
+              - generic [ref=e403]:
+                - paragraph [ref=e404]: Recebido menos frete
+                - paragraph [ref=e405]: —
+            - paragraph [ref=e406]:
+              - strong [ref=e407]: "Como ler:"
+              - text: recebido é a soma do valor recebido final; frete é o único custo considerado. Os números usam a data do pedido. O saldo não representa o lucro total.
+            - tablist "Seções financeiras" [ref=e408]:
+              - tab "Resumo" [selected] [ref=e409] [cursor=pointer]
+              - tab "Registros" [ref=e410] [cursor=pointer]
+              - tab "Métricas" [ref=e411] [cursor=pointer]
+            - region "Comparativo financeiro mensal" [ref=e412]:
+              - generic [ref=e413]:
+                - generic [ref=e414]:
+                  - heading "Evolução dos recebimentos" [level=2] [ref=e415]
+                  - paragraph [ref=e416]: Comparativo com frete nos últimos seis meses
+                - generic [ref=e417]:
+                  - generic [ref=e418]: Recebido
+                  - generic [ref=e420]: Frete
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

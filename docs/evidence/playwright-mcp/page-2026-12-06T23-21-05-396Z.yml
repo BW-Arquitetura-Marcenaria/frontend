@@ -1,0 +1,29 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e2629]:
+      - img "Projeto de marcenaria BW" [ref=e2630]
+      - generic [ref=e2632]:
+        - button "← Voltar ao site" [ref=e2633] [cursor=pointer]:
+          - generic [ref=e2634]: ←
+          - text: Voltar ao site
+        - generic [ref=e2635]: Nova conta
+        - heading [level=1] [ref=e2637]:
+          - text: Crie seu
+          - emphasis [ref=e2638]: espaço.
+      - generic [ref=e2640]:
+        - generic [ref=e2641]:
+          - img "BW Arquitetura e Marcenaria" [ref=e2642]
+          - generic [ref=e2643]: Criar nova conta
+        - alert [ref=e2644]: Para criar uma conta, utilize o link de cadastro enviado pela equipe BW.
+        - paragraph [ref=e2646]:
+          - text: Já tem conta?
+          - button "Entrar" [ref=e2647] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

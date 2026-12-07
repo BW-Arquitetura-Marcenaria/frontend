@@ -1,0 +1,110 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [active] [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Mapa de Descarte
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e963]:
+            - generic [ref=e965]:
+              - heading "Mapa de Descarte Adequado" [level=1] [ref=e966]
+              - paragraph [ref=e967]: Locais e formas corretas de descarte de resíduos (próximos ao CEP cadastrado)
+            - generic [ref=e968]:
+              - img "Mapa da região" [ref=e969]
+              - generic [ref=e970]: Região Ativa (SP)
+            - generic [ref=e974]:
+              - 'textbox "CEP (ex: 01315-010)" [ref=e975]'
+              - button "Aplicar CEP" [ref=e976] [cursor=pointer]
+              - button "Mostrar sugestões" [ref=e977] [cursor=pointer]
+            - generic [ref=e978]:
+              - generic [ref=e979]:
+                - generic [ref=e980]:
+                  - generic [ref=e981]: Ecoponto Morumbi
+                  - generic [ref=e982]: Ativo
+                - generic [ref=e983]: R. Princesa Isabel, 150 · 2.3 km
+                - generic [ref=e984]: Horário não disponível
+                - generic [ref=e985]:
+                  - generic [ref=e986]: MDF
+                  - generic [ref=e987]: Aglomerado
+                  - generic [ref=e988]: Aparas
+                - generic [ref=e989]:
+                  - link "Traçar rota" [ref=e990] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Ecoponto%20Morumbi%20R.%20Princesa%20Isabel%2C%20150
+                  - link "Ver no Maps" [ref=e991] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Ecoponto%20Morumbi%20R.%20Princesa%20Isabel%2C%20150
+              - generic [ref=e992]:
+                - generic [ref=e993]:
+                  - generic [ref=e994]: Cooperativa Madeira Verde
+                  - generic [ref=e995]: Ativo
+                - generic [ref=e996]: Av. das Nações Unidas, 5.400 · 8.1 km
+                - generic [ref=e997]: Horário não disponível
+                - generic [ref=e998]:
+                  - generic [ref=e999]: Madeira sólida
+                  - generic [ref=e1000]: Paletes
+                  - generic [ref=e1001]: Estruturas
+                - generic [ref=e1002]:
+                  - link "Traçar rota" [ref=e1003] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Cooperativa%20Madeira%20Verde%20Av.%20das%20Na%C3%A7%C3%B5es%20Unidas%2C%205.400
+                  - link "Ver no Maps" [ref=e1004] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Cooperativa%20Madeira%20Verde%20Av.%20das%20Na%C3%A7%C3%B5es%20Unidas%2C%205.400
+              - generic [ref=e1005]:
+                - generic [ref=e1006]:
+                  - generic [ref=e1007]: Aterro Industrial Classe II
+                  - generic [ref=e1008]: Ativo
+                - generic [ref=e1009]: Rod. dos Imigrantes, km 22 · 24 km
+                - generic [ref=e1010]: Horário não disponível
+                - generic [ref=e1011]:
+                  - generic [ref=e1012]: MDF
+                  - generic [ref=e1013]: Laminado
+                  - generic [ref=e1014]: Resíduos
+                - generic [ref=e1015]:
+                  - link "Traçar rota" [ref=e1016] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Aterro%20Industrial%20Classe%20II%20Rod.%20dos%20Imigrantes%2C%20km%2022
+                  - link "Ver no Maps" [ref=e1017] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Aterro%20Industrial%20Classe%20II%20Rod.%20dos%20Imigrantes%2C%20km%2022
+              - generic [ref=e1018]:
+                - generic [ref=e1019]:
+                  - generic [ref=e1020]: Empresa Recicla Móveis
+                  - generic [ref=e1021]: Ativo
+                - generic [ref=e1022]: R. Funchal, 418 — Vila Olímpia · 4.7 km
+                - generic [ref=e1023]: Horário não disponível
+                - generic [ref=e1024]:
+                  - generic [ref=e1025]: Móveis
+                  - generic [ref=e1026]: MDF
+                  - generic [ref=e1027]: Ferragens
+                - generic [ref=e1028]:
+                  - link "Traçar rota" [ref=e1029] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Empresa%20Recicla%20M%C3%B3veis%20R.%20Funchal%2C%20418%20%E2%80%94%20Vila%20Ol%C3%ADmpia
+                  - link "Ver no Maps" [ref=e1030] [cursor=pointer]:
+                    - /url: https://www.google.com/maps/search/?api=1&query=Empresa%20Recicla%20M%C3%B3veis%20R.%20Funchal%2C%20418%20%E2%80%94%20Vila%20Ol%C3%ADmpia
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

@@ -1,0 +1,105 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - main [ref=e5]:
+        - generic [ref=e6]:
+          - navigation [ref=e8]
+          - generic [ref=e12]:
+            - heading "Transformamos ideiasem ambientes queinspiram." [level=1] [ref=e14]:
+              - generic [aria-hidden] [ref=e15]: Transformamos
+              - generic [aria-hidden] [ref=e16]: ideias
+              - generic [aria-hidden] [ref=e17]: em ambientes
+              - generic [aria-hidden] [ref=e18]: que
+              - generic [aria-hidden] [ref=e19]: inspiram.
+            - button "Depoimento 1" [ref=e21] [cursor=pointer]
+            - button "Depoimento 2" [ref=e23] [cursor=pointer]
+            - button "Depoimento 3" [ref=e25] [cursor=pointer]
+            - button "Depoimento 4" [ref=e27] [cursor=pointer]
+        - generic [ref=e30]:
+          - heading "A beleza mora na forma como um espaço acolhe." [level=2] [ref=e32]:
+            - generic [aria-hidden] [ref=e33]: A beleza mora na
+            - generic [aria-hidden] [ref=e34]: forma como um
+            - generic [aria-hidden] [ref=e35]: espaço acolhe.
+          - generic [ref=e38]:
+            - generic [aria-hidden]:
+              - img:
+                - generic: BW ARQUITETURA & MARCENARIA • 360° •
+                - generic: BW
+        - heading "Um processosem ruído." [level=2] [ref=e44]:
+          - generic [aria-hidden] [ref=e45]: Um processo
+          - generic [aria-hidden] [ref=e46]: sem ruído.
+        - generic [ref=e55]:
+          - generic [ref=e56]: Madeira certificada
+          - generic [ref=e59]: Projeto autoral
+          - generic [ref=e62]: Execução própria
+          - generic [ref=e65]: São Paulo · SP
+          - generic [ref=e68]: Marcenaria sob medida
+          - generic [ref=e71]: Precisão milimétrica
+          - generic [ref=e74]: Madeira certificada
+          - generic [ref=e77]: Projeto autoral
+          - generic [ref=e80]: Execução própria
+          - generic [ref=e83]: São Paulo · SP
+          - generic [ref=e86]: Marcenaria sob medida
+          - generic [ref=e89]: Precisão milimétrica
+        - generic [ref=e93]:
+          - heading "Espaços que pedempara ser vividos." [level=2] [ref=e96]:
+            - generic [aria-hidden] [ref=e97]: Espaços que pedem
+            - emphasis [ref=e99]: para ser vividos.
+          - region "Projetos selecionados BW — use as setas esquerda e direita para navegar" [ref=e100]:
+            - generic [ref=e101]:
+              - generic [ref=e105] [cursor=pointer]:
+                - img "Casa Aroeira — Estante residencial" [ref=e106]
+                - generic [ref=e107]:
+                  - generic [ref=e108]:
+                    - generic [ref=e109]: Estante residencial
+                    - heading "Casa Aroeira" [level=3] [ref=e110]
+                  - generic [ref=e111]: ↗
+              - generic [ref=e115] [cursor=pointer]:
+                - img "Apartamento Jardins — Estante com adega" [ref=e116]
+                - generic [ref=e117]:
+                  - generic [ref=e118]:
+                    - generic [ref=e119]: Estante com adega
+                    - heading "Apartamento Jardins" [level=3] [ref=e120]
+                  - generic [ref=e121]: ↗
+              - generic [ref=e125] [cursor=pointer]:
+                - img "Estúdio Oliva — Estante comercial" [ref=e126]
+                - generic [ref=e127]:
+                  - generic [ref=e128]:
+                    - generic [ref=e129]: Estante comercial
+                    - heading "Estúdio Oliva" [level=3] [ref=e130]
+                  - generic [ref=e131]: ↗
+              - generic [ref=e135] [cursor=pointer]:
+                - img "Atelier Botânico — Estante expositora" [ref=e136]
+                - generic [ref=e137]:
+                  - generic [ref=e138]:
+                    - generic [ref=e139]: Estante expositora
+                    - heading "Atelier Botânico" [level=3] [ref=e140]
+                  - generic [ref=e141]: ↗
+            - generic [ref=e142]:
+              - generic [ref=e143]:
+                - generic [ref=e144]: Casa Aroeira
+                - generic [ref=e145]: —
+                - generic [ref=e146]: Estante residencial
+              - generic [ref=e147]:
+                - generic [ref=e148]:
+                  - button "Ir para Casa Aroeira" [ref=e149] [cursor=pointer]
+                  - button "Ir para Apartamento Jardins" [ref=e150] [cursor=pointer]
+                  - button "Ir para Estúdio Oliva" [ref=e151] [cursor=pointer]
+                  - button "Ir para Atelier Botânico" [ref=e152] [cursor=pointer]
+                - generic [ref=e153]:
+                  - button "Projeto anterior" [ref=e154] [cursor=pointer]: ←
+                  - button "Próximo projeto" [ref=e155] [cursor=pointer]: →
+        - heading "Seu próximoambiente começaaqui." [level=2] [ref=e159]:
+          - generic [aria-hidden] [ref=e160]: Seu próximo
+          - emphasis [ref=e162]: ambiente começa
+          - generic [aria-hidden] [ref=e163]: aqui.
+      - contentinfo [ref=e165]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

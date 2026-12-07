@@ -1,0 +1,97 @@
+- generic [active] [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Tabela de Preços
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e2162]:
+            - generic [ref=e2163]:
+              - generic [ref=e2164]:
+                - heading "Tabela de Preços de Referência" [level=1] [ref=e2165]
+                - paragraph [ref=e2166]: Padronização para orçamentos
+              - generic [ref=e2167]:
+                - button "Exportar PDF" [ref=e2168] [cursor=pointer]
+                - button "+ Novo item" [ref=e2169] [cursor=pointer]
+            - generic [ref=e2170]:
+              - generic [ref=e2171]: Marcenaria Planejada
+              - table [ref=e2172]:
+                - rowgroup [ref=e2173]:
+                  - row [ref=e2174]:
+                    - columnheader "Descrição" [ref=e2175]
+                    - columnheader "Unidade" [ref=e2176]
+                    - columnheader "Material base" [ref=e2177]
+                    - columnheader "Preço referência" [ref=e2178]
+                    - columnheader [ref=e2179]
+                    - columnheader [ref=e2180]
+                - rowgroup [ref=e2181]:
+                  - row [ref=e2182]:
+                    - cell "Módulo base cozinha 60cm" [ref=e2183]
+                    - cell "UNIDADE" [ref=e2184]
+                    - cell "MDF 15mm" [ref=e2185]
+                    - cell "R$ 480,00" [ref=e2186]
+                    - cell [ref=e2187]:
+                      - button "Editar" [ref=e2188] [cursor=pointer]
+                    - cell [ref=e2189]:
+                      - button "Excluir Módulo base cozinha 60cm" [ref=e2190] [cursor=pointer]
+                  - row [ref=e2193]:
+                    - cell "Módulo aéreo cozinha 60cm" [ref=e2194]
+                    - cell "UNIDADE" [ref=e2195]
+                    - cell "MDF 15mm" [ref=e2196]
+                    - cell "R$ 320,00" [ref=e2197]
+                    - cell [ref=e2198]:
+                      - button "Editar" [ref=e2199] [cursor=pointer]
+                    - cell [ref=e2200]:
+                      - button "Excluir Módulo aéreo cozinha 60cm" [ref=e2201] [cursor=pointer]
+            - generic [ref=e2204]:
+              - generic [ref=e2205]: Mao De Obra
+              - table [ref=e2206]:
+                - rowgroup [ref=e2207]:
+                  - row [ref=e2208]:
+                    - columnheader "Descrição" [ref=e2209]
+                    - columnheader "Unidade" [ref=e2210]
+                    - columnheader "Material base" [ref=e2211]
+                    - columnheader "Preço referência" [ref=e2212]
+                    - columnheader [ref=e2213]
+                    - columnheader [ref=e2214]
+                - rowgroup [ref=e2215]:
+                  - row [ref=e2216]:
+                    - cell "Montagem e instalação (por hora)" [ref=e2217]
+                    - cell "HORA" [ref=e2218]
+                    - cell "—" [ref=e2219]
+                    - cell "R$ 120,00" [ref=e2220]
+                    - cell [ref=e2221]:
+                      - button "Editar" [ref=e2222] [cursor=pointer]
+                    - cell [ref=e2223]:
+                      - button "Excluir Montagem e instalação (por hora)" [ref=e2224] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

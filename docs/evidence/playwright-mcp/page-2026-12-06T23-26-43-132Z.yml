@@ -1,0 +1,57 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e2687]:
+      - complementary [ref=e2688]:
+        - generic [ref=e2689]:
+          - img "BW Arquitetura e Marcenaria" [ref=e2690]
+          - button [ref=e2691] [cursor=pointer]
+        - generic [ref=e2695]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e2696]:
+          - button "Funil de Clientes" [ref=e2697] [cursor=pointer]
+          - button "Financeiro" [ref=e2701] [cursor=pointer]
+          - button "Calendário" [ref=e2705] [cursor=pointer]
+          - button "Chatbot IA" [ref=e2709] [cursor=pointer]
+          - button "Simulação de Ambiente" [ref=e2714] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e2720] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e2724] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e2729] [cursor=pointer]
+          - button "Administradores" [ref=e2734] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e2738] [cursor=pointer]
+        - generic [ref=e2743]:
+          - generic [ref=e2744]:
+            - generic [ref=e2745]: BW
+            - generic [ref=e2746]:
+              - generic [ref=e2747]: Equipe BW
+              - generic [ref=e2748]: Administrador
+          - button "Sair da plataforma ↗" [ref=e2749] [cursor=pointer]
+      - generic [ref=e2750]:
+        - banner [ref=e2751]:
+          - button [active] [ref=e2752] [cursor=pointer]
+          - generic [ref=e2754]: Funil de Clientes
+        - main [ref=e2756]:
+          - generic [ref=e2757]:
+            - generic [ref=e2758]:
+              - generic [ref=e2760]:
+                - generic [ref=e2761]: Relacionamento comercial
+                - heading "Funil de clientes" [level=1] [ref=e2762]
+              - generic [ref=e2763]:
+                - generic [ref=e2764]:
+                  - generic [ref=e2765]:
+                    - generic [ref=e2766]: Pipeline
+                    - generic [ref=e2767]: —
+                  - generic [ref=e2768]:
+                    - generic [ref=e2769]: Score médio
+                    - generic [ref=e2770]: —
+                - button "Atualizar" [ref=e2771] [cursor=pointer]
+            - alert [ref=e2772]:
+              - text: Não foi possível concluir a operação. Tente novamente.
+              - button "Tentar novamente" [ref=e2773] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]

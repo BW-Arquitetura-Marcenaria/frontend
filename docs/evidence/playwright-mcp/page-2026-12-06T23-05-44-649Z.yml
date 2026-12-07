@@ -1,0 +1,178 @@
+- generic [ref=e1]:
+  - link "Pular para o conteúdo principal" [ref=e2] [cursor=pointer]:
+    - /url: "#conteudo-principal"
+  - generic [ref=e3]:
+    - generic [ref=e299]:
+      - complementary [ref=e300]:
+        - img "BW Arquitetura e Marcenaria" [ref=e302]
+        - generic [ref=e303]: Estúdio BW
+        - navigation "Navegação da equipe" [ref=e304]:
+          - button "Funil de Clientes" [ref=e305] [cursor=pointer]
+          - button "Financeiro" [ref=e309] [cursor=pointer]
+          - button "Calendário" [ref=e313] [cursor=pointer]
+          - button "Chatbot IA" [ref=e317] [cursor=pointer]
+          - button "Simulação de Ambiente" [active] [ref=e322] [cursor=pointer]
+          - button "Tabela de Preços" [ref=e328] [cursor=pointer]
+          - button "Rastreabilidade" [ref=e332] [cursor=pointer]
+          - button "Mapa de Descarte" [ref=e337] [cursor=pointer]
+          - button "Administradores" [ref=e342] [cursor=pointer]
+          - button "Configurações da Conta" [ref=e346] [cursor=pointer]
+        - generic [ref=e351]:
+          - generic [ref=e352]:
+            - generic [ref=e353]: BW
+            - generic [ref=e354]:
+              - generic [ref=e355]: Equipe BW
+              - generic [ref=e356]: Administrador
+          - button "Sair da plataforma ↗" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - banner [ref=e359]:
+          - generic [ref=e360]: Simulação de Ambiente
+          - generic [ref=e363]: Operação em dia
+        - main [ref=e365]:
+          - generic [ref=e1091]:
+            - generic [ref=e1092]:
+              - generic [ref=e1093]:
+                - heading "Simulação de Ambiente" [level=2] [ref=e1094]
+                - paragraph [ref=e1095]: Monte o projeto na simulação ou gere uma versão com IA a partir da foto do local.
+              - tablist "Seções da simulação" [ref=e1096]:
+                - tab "Simulação" [selected] [ref=e1097] [cursor=pointer]
+                - tab "Com IA (Flux)" [ref=e1098] [cursor=pointer]
+                - tab "Salvos (0)" [ref=e1099] [cursor=pointer]
+            - tabpanel "Simulação" [ref=e1100]:
+              - complementary [ref=e1101]:
+                - generic [ref=e1102]:
+                  - generic [ref=e1103]:
+                    - generic [ref=e1104]: Cliente do funil
+                    - combobox "Cliente do funil" [ref=e1105]:
+                      - option "Opcional..." [selected]
+                  - generic [ref=e1106]:
+                    - generic [ref=e1107]: Nome do cliente
+                    - textbox "Nome do cliente" [ref=e1108]:
+                      - /placeholder: "Ex.: Vinícola Serra"
+                - generic [ref=e1109]:
+                  - generic [ref=e1110]: Tipo de móvel
+                  - combobox "Tipo de móvel" [ref=e1111]:
+                    - option "Sob medida (criar do zero)"
+                    - option "Vinícola / Adega expositora"
+                    - option "Expositor de loja / Varejo"
+                    - option "Balcão caixa / Atendimento"
+                    - option "Bar / Café / Empório"
+                    - option "Cozinha linear (aéreos + balcões)" [selected]
+                    - option "Guarda-roupa com maleiro"
+                    - option "Closet aberto"
+                    - option "Painel de TV + rack suspenso"
+                    - option "Estante com balcão"
+                    - option "Gabinete + espelheira"
+                    - option "Lavanderia"
+                    - option "Home office (bancada + aéreos)"
+                - generic [ref=e1112]:
+                  - generic [ref=e1113]:
+                    - generic [ref=e1114]: Largura da parede
+                    - generic [ref=e1115]:
+                      - spinbutton "Largura da parede" [ref=e1116]: "320"
+                      - generic [ref=e1117]: cm
+                  - generic [ref=e1118]:
+                    - generic [ref=e1119]: Altura (pé-direito)
+                    - generic [ref=e1120]:
+                      - spinbutton "Altura (pé-direito)" [ref=e1121]: "260"
+                      - generic [ref=e1122]: cm
+                - generic [ref=e1123]:
+                  - generic [ref=e1124]:
+                    - generic [ref=e1125]: Acabamento principal
+                    - generic [ref=e1126]: Freijó
+                  - group "Acabamento principal" [ref=e1127]:
+                    - button "Selecionar acabamento Branco TX" [ref=e1128] [cursor=pointer]
+                    - button "Selecionar acabamento Off-white / Areia" [ref=e1129] [cursor=pointer]
+                    - button "Selecionar acabamento Freijó" [pressed] [ref=e1130] [cursor=pointer]
+                    - button "Selecionar acabamento Carvalho natural" [ref=e1131] [cursor=pointer]
+                    - button "Selecionar acabamento Nogueira" [ref=e1132] [cursor=pointer]
+                    - button "Selecionar acabamento Cinza grafite" [ref=e1133] [cursor=pointer]
+                    - button "Selecionar acabamento Preto fosco" [ref=e1134] [cursor=pointer]
+                    - button "Selecionar acabamento Verde sálvia" [ref=e1135] [cursor=pointer]
+                    - button "Selecionar acabamento Azul petróleo" [ref=e1136] [cursor=pointer]
+                - generic [ref=e1137]:
+                  - generic [ref=e1138]: Cor superior / detalhe
+                  - combobox "Cor superior / detalhe" [ref=e1139]:
+                    - option "Igual à cor principal"
+                    - option "Branco TX"
+                    - option "Off-white / Areia" [selected]
+                    - option "Freijó"
+                    - option "Carvalho natural"
+                    - option "Nogueira"
+                    - option "Cinza grafite"
+                    - option "Preto fosco"
+                    - option "Verde sálvia"
+                    - option "Azul petróleo"
+                - generic [ref=e1140]:
+                  - generic [ref=e1141]:
+                    - generic [ref=e1142]: Puxador
+                    - combobox "Puxador" [ref=e1143]:
+                      - option "Perfil cava (alumínio)" [selected]
+                      - option "Fecho toque (sem puxador)"
+                      - option "Alça preta fosca"
+                      - option "Alça latão escovado"
+                      - option "Alça inox escovado"
+                  - generic [ref=e1144]:
+                    - generic [ref=e1145]: Tampo / Bancada
+                    - combobox "Tampo / Bancada" [ref=e1146]:
+                      - option "Quartzo branco" [selected]
+                      - option "Granito preto São Gabriel"
+                      - option "Porcelanato marmorizado"
+                      - option "MDF no acabamento da frente"
+                - generic [ref=e1148] [cursor=pointer]:
+                  - checkbox "Iluminação LED" [checked] [ref=e1149]
+                  - text: Iluminação LED
+                - generic [ref=e1150]:
+                  - paragraph [ref=e1151]: Foto opcional para o projeto.
+                  - generic [ref=e1152] [cursor=pointer]:
+                    - text: + Foto do local ou esboço (opcional)
+                    - button "Anexar foto do local ou esboço" [ref=e1153]
+                - group [ref=e1154]:
+                  - generic "Observação e prazo no PDF" [ref=e1155] [cursor=pointer]
+              - region "Editor visual do ambiente" [ref=e1156]:
+                - generic [ref=e1157]:
+                  - generic [ref=e1158]:
+                    - group "Modo de visualização" [ref=e1159]:
+                      - button "Visão 3D" [pressed] [ref=e1160] [cursor=pointer]
+                      - button "Medidas (Técnico)" [ref=e1161] [cursor=pointer]
+                    - generic [ref=e1162]:
+                      - text: Selecionar peça
+                      - combobox "Selecionar peça" [ref=e1163]:
+                        - option "Nenhuma" [selected]
+                        - 'option "Aéreos: duas-portas (80 cm)"'
+                        - 'option "Aéreos: duas-portas (80 cm)"'
+                        - 'option "Aéreos: vidro (80 cm)"'
+                        - 'option "Aéreos: basculante (80 cm)"'
+                        - 'option "Balcões: gaveteiro (80 cm)"'
+                        - 'option "Balcões: duas-portas (80 cm)"'
+                        - 'option "Balcões: duas-portas (80 cm)"'
+                        - 'option "Balcões: vao-geladeira (80 cm)"'
+                    - generic [ref=e1164]:
+                      - button "+ Aéreo" [ref=e1165] [cursor=pointer]
+                      - button "+ Balcão" [ref=e1166] [cursor=pointer]
+                      - button "+ Torre" [ref=e1167] [cursor=pointer]
+                      - button "+ Painel" [ref=e1168] [cursor=pointer]
+                      - generic [ref=e1169]: 320 × 260 cm
+                  - generic [ref=e1170]:
+                    - paragraph [ref=e1171]: Selecione uma peça no campo acima para editá-la com o teclado. Também é possível selecionar, mover e redimensionar peças diretamente no desenho com o ponteiro.
+                    - region "Prévia interativa do ambiente" [ref=e1172]
+                - generic [ref=e1299]:
+                  - generic [ref=e1300]:
+                    - button "Cozinha ✎" [ref=e1301] [cursor=pointer]
+                    - generic [ref=e1302]: ·
+                    - generic [ref=e1303]: 7 módulos
+                    - generic [ref=e1304]: ·
+                    - generic [ref=e1305]: Perfil cava (alumínio)
+                    - button "Registrar na Rastreabilidade →" [ref=e1306] [cursor=pointer]
+                  - generic [ref=e1307]:
+                    - button "Ficha PDF" [ref=e1308] [cursor=pointer]
+                    - button "WhatsApp" [ref=e1309] [cursor=pointer]
+                    - button "Baixar PNG" [ref=e1310] [cursor=pointer]
+                    - button "Salvar" [ref=e1311] [cursor=pointer]
+    - complementary "Opções de acessibilidade" [ref=e166]:
+      - button "Abrir opções de acessibilidade (tamanho de fonte, alto contraste e daltonismo)" [ref=e167] [cursor=pointer]
+  - generic:
+    - generic "Tradutor VLibras para Língua Brasileira de Sinais"
+  - generic [ref=e171]:
+    - img "Acessível com VLibras" [ref=e172]
+    - button "Conteúdo acessível em Libras usando o VLibras Widget com opções dos Avatares Ícaro, Hosana ou Guga." [ref=e173] [cursor=pointer]
