@@ -1199,6 +1199,15 @@ export function Login({ onNav, onClientLogin }: { onNav: (s: Screen) => void; on
   );
 }
 
+function mensagemErroApi(erro: unknown, padrao: string): string {
+  const dados = (erro as { response?: { data?: unknown } })?.response?.data;
+  if (typeof dados === "string" && dados.trim()) return dados;
+  if (typeof dados === "object" && dados !== null && "message" in dados && typeof dados.message === "string") return dados.message;
+  // ResponseStatusException do Spring é serializado como ProblemDetail.
+  if (typeof dados === "object" && dados !== null && "detail" in dados && typeof dados.detail === "string") return dados.detail;
+  return padrao;
+}
+
 function PublicAuthLayout({
   eyebrow,
   title,
@@ -1268,7 +1277,7 @@ function EsqueciSenha({ onNav }: { onNav: (s: Screen) => void }) {
     {enviado && <p className="mb-5 border border-bw-dourado/40 bg-bw-dourado/10 px-3 py-3 text-xs leading-relaxed text-bw-areia" role="status">Se esse e-mail estiver cadastrado, enviamos um link para redefinir a senha.</p>}
     {erro && <p className="mb-5 border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200" role="alert">{erro}</p>}
     <form onSubmit={evento => void enviar(evento)} className="flex flex-col gap-6">
-      <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">E-mail</label><input type="email" autoComplete="email" required placeholder="seu@email.com" value={email} onChange={evento => { setEmail(evento.target.value); setErro(""); }} className={inputClass} /></div>
+      <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">E-mail</label><input type="email" autoComplete="email" required maxLength={150} placeholder="seu@email.com" value={email} onChange={evento => { setEmail(evento.target.value); setErro(""); }} className={inputClass} /></div>
       <button type="submit" disabled={enviando || segundosRestantes > 0} className="mt-2 flex w-full items-center justify-center gap-3 border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20 disabled:cursor-not-allowed disabled:opacity-50">{enviando ? "Enviando..." : segundosRestantes ? `Aguarde ${segundosRestantes}s` : enviado ? "Reenviar link" : "Enviar link"}<span className="text-base leading-none">›</span></button>
     </form>
   </PublicAuthLayout>;
@@ -1279,6 +1288,7 @@ function RedefinirSenha({ onNav }: { onNav: (s: Screen) => void }) {
   const [confirmarSenha, setConfirmarSenha] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState("");
+  const [erroLink, setErroLink] = useState(false);
   const [concluido, setConcluido] = useState(false);
   const token = new URLSearchParams(window.location.search).get("token")?.trim() ?? "";
 
@@ -1292,23 +1302,29 @@ function RedefinirSenha({ onNav }: { onNav: (s: Screen) => void }) {
     evento.preventDefault();
     if (!token) {
       setErro("Link inválido ou expirado.");
+      setErroLink(true);
       return;
     }
     if (senha.length < 8 || senha.length > 72) {
       setErro("A senha deve ter entre 8 e 72 caracteres.");
+      setErroLink(false);
       return;
     }
     if (senha !== confirmarSenha) {
       setErro("As senhas não conferem.");
+      setErroLink(false);
       return;
     }
     setEnviando(true);
     setErro("");
+    setErroLink(false);
     try {
       await redefinirSenha(token, senha, confirmarSenha);
       setConcluido(true);
     } catch (causa) {
-      setErro(mensagemErroApi(causa, "Link inválido ou expirado."));
+      const mensagem = mensagemErroApi(causa, "Não foi possível alterar a senha. Tente novamente.");
+      setErro(mensagem);
+      setErroLink(mensagem === "Link inválido ou expirado" || mensagem === "Link inválido ou expirado.");
     } finally {
       setEnviando(false);
     }
@@ -1318,10 +1334,10 @@ function RedefinirSenha({ onNav }: { onNav: (s: Screen) => void }) {
   return <PublicAuthLayout eyebrow="Segurança da conta" title={<>Uma nova<br /><em className="font-normal text-white/50">senha.</em></>} description="Defina uma senha segura para voltar a acessar o portal BW." onBack={() => onNav("login")}>
     {concluido ? <div className="flex flex-col gap-5"><div className="border border-bw-dourado/40 bg-bw-dourado/10 p-4 text-sm text-bw-areia"><div className="mb-1 font-mono text-[10px] uppercase tracking-[.16em] text-bw-dourado">Senha alterada</div>Sua conta foi desbloqueada. Você será direcionado ao login.</div><button type="button" onClick={() => onNav("login")} className="w-full border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20">Ir para o login</button></div> : <>
       <div className="mb-7"><h2 className="font-display text-3xl leading-tight text-white">Criar nova senha</h2><p className="mt-1 text-[11px] font-mono text-white/35">Use entre 8 e 72 caracteres</p></div>
-      {erro && <p className="mb-5 border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200" role="alert">{erro}{erro !== "As senhas não conferem." && <button type="button" onClick={() => onNav("esqueci-senha")} className="ml-1 text-bw-dourado underline">Pedir novo link</button>}</p>}
+      {erro && <p className="mb-5 border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200" role="alert">{erro}{erroLink && <button type="button" onClick={() => onNav("esqueci-senha")} className="ml-1 text-bw-dourado underline">Pedir novo link</button>}</p>}
       <form onSubmit={evento => void enviar(evento)} className="flex flex-col gap-5">
-        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Nova senha</label><PasswordInput value={senha} onChange={evento => { setSenha(evento.target.value); setErro(""); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Entre 8 e 72 caracteres" className={inputClass} /></div>
-        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Confirmar senha</label><PasswordInput value={confirmarSenha} onChange={evento => { setConfirmarSenha(evento.target.value); setErro(""); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Repita a senha" className={inputClass} /></div>
+        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Nova senha</label><PasswordInput value={senha} onChange={evento => { setSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Entre 8 e 72 caracteres" className={inputClass} /></div>
+        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Confirmar senha</label><PasswordInput value={confirmarSenha} onChange={evento => { setConfirmarSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Repita a senha" className={inputClass} /></div>
         <button type="submit" disabled={enviando} className="mt-2 flex w-full items-center justify-center gap-3 border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20 disabled:cursor-not-allowed disabled:opacity-50">{enviando ? "Alterando senha..." : "Alterar senha"}<span className="text-base leading-none">›</span></button>
       </form>
     </>}
