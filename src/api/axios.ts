@@ -29,7 +29,9 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   response => response,
   error => {
-    if (error.response?.status === 401 && typeof window !== "undefined") {
+    // The client chat can still load the human conversation when only the AI
+    // history endpoint is unavailable, so let that view handle this response.
+    if (error.response?.status === 401 && error.config?.url !== "/v1/chat/assistente" && typeof window !== "undefined") {
       window.dispatchEvent(new Event("bw:unauthorized"));
     }
     return Promise.reject(error);

@@ -19,3 +19,16 @@ export function horaChat(data: string): string {
   const dataLocal = new Date(data);
   return Number.isNaN(dataLocal.getTime()) ? "" : dataLocal.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 }
+
+export function dataHoraChat(data: string): string {
+  const dataLocal = new Date(data);
+  return Number.isNaN(dataLocal.getTime())
+    ? ""
+    : dataLocal.toLocaleString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+}
