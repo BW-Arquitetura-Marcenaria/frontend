@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import type { AssinaturaSignatarioRequest } from "@/models/Assinatura";
 import {
-  TAMANHO_MAX_SUGERIDO, cpfValido, emailValido, mapearErrosDeCampo, maskCpf, maskTelefone, onlyDigits,
+  TAMANHO_MAX_BYTES, cpfValido, emailValido, mapearErrosDeCampo, maskCpf, maskTelefone, onlyDigits,
 } from "@/utils/assinaturaForm";
 
 export type SignatarioForm = { key: number; nome: string; email: string; telefone: string; cpf: string };
@@ -14,6 +14,7 @@ export function validarArquivoPdf(f: File | null): string {
   const pdf = f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf");
   if (!pdf) return "Apenas arquivos PDF são aceitos.";
   if (f.size === 0) return "O arquivo está vazio.";
+  if (f.size > TAMANHO_MAX_BYTES) return "O contrato deve ter no máximo 10 MB.";
   return "";
 }
 
@@ -92,7 +93,7 @@ export function useEnviarContratoViewModel({ serverError, onSubmit, onClearError
   const campoInvalido = (i: number, campo: CampoSignatario) => !!erroCampo(i, campo) && (tentou || !!porCampo[`${i}.${campo}`]);
 
   return {
-    arquivo, arquivoErro, arquivoGrande: !!arquivo && arquivo.size > TAMANHO_MAX_SUGERIDO,
+    arquivo, arquivoErro,
     sigs, erroCampo, campoInvalido, errosGerais: geral,
     escolherArquivo, removerArquivo, setCampo, adicionarSignatario, removerSignatario, submit,
   } as const;

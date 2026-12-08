@@ -13,7 +13,10 @@ export function maskCpf(v: string): string {
 
 // Telefone nacional: (DD) 9XXXX-XXXX ou (DD) XXXX-XXXX
 export function maskTelefone(v: string): string {
-  const d = onlyDigits(v).slice(0, 11);
+  let digits = onlyDigits(v);
+  // O backend não aceita DDI: remove +55 colado/digitado (DDD + 8/9 dígitos = 10/11).
+  if (digits.length > 11 && digits.startsWith("55")) digits = digits.slice(2);
+  const d = digits.slice(0, 11);
   if (d.length <= 2) return d.length ? `(${d}` : "";
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
   if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
@@ -34,7 +37,8 @@ export function cpfValido(cpf: string): boolean {
 
 export const emailValido = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
-export const TAMANHO_MAX_SUGERIDO = 1024 * 1024; // padrão Spring (1MB) — sem override no backend
+// Limite do backend (multipart max-file-size: 10MB e validação no service).
+export const TAMANHO_MAX_BYTES = 10 * 1024 * 1024;
 
 export function formatarTamanho(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -79,7 +83,7 @@ export function traduzirErro(err: unknown, contexto: "listar" | "enviar" = "list
     case 409:
       return { status, message: "O estado dos dados mudou. Atualize a lista e tente novamente.", detalhes: [] };
     case 413:
-      return { status, message: "O arquivo é grande demais para ser enviado.", detalhes: [] };
+      return { status, message: "O arquivo excede o limite de 10 MB.", detalhes: [] };
     case 502:
       return {
         status,

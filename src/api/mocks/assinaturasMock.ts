@@ -101,6 +101,7 @@ export const assinaturasMock = {
     const n = arquivo.name.toLowerCase();
     if (n.includes("rede")) throw Object.assign(new Error("Network Error"), { isAxiosError: true, response: undefined });
     if (n.includes("400")) throw httpError(400, "Erro de validação", ["signatarios[0].email: E-mail do signatário inválido"]);
+    if (n.includes("413")) throw httpError(413, "O arquivo ou a requisição excede o limite de upload permitido.");
     if (n.includes("403")) throw httpError(403, "Forbidden");
     if (n.includes("404")) throw httpError(404, "Projeto não encontrado");
     if (n.includes("409")) throw httpError(409, "Conflito de estado");
