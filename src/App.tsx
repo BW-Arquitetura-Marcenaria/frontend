@@ -18,7 +18,7 @@ import { obterFunil, type CardFunil } from "@/api/funil";
 import ClienteChatView from "@/views/chatbot/ClienteChatView";
 import ClienteAgendamentosView from "@/views/calendario/ClienteAgendamentosView";
 import { useMinhaContaViewModel } from "@/viewmodels/minhaConta/useMinhaContaViewModel";
-import { login as apiLogin, logout, getPerfilAtual } from "@/api/auth";
+import { login as apiLogin, logout, getPerfilAtual, solicitarRedefinicaoSenha, redefinirSenha } from "@/api/auth";
 import { cadastrarCliente, cadastrarClienteDireto, validarLinkCadastro, type CadastroPayload } from "@/api/cadastro";
 import UsuariosAdminView from "@/views/administradores/UsuariosAdminView";
 import ConviteAdminView from "@/views/administradores/ConviteAdminView";
@@ -30,6 +30,8 @@ import FeedbackMessage from "@/components/FeedbackMessage";
 import { useReferenciasViewModel } from "@/viewmodels/referencias/useReferenciasViewModel";
 import { createReferencia, exportReferencias, updateReferencia } from "@/api/referencias";
 import type { Referencia } from "@/models/Referencia";
+import { maskCpf, maskTelefone, onlyDigits } from "@/utils/assinaturaForm";
+import { avaliarRegrasSenha, validarSenhaForte } from "@/utils/senha";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -61,6 +63,8 @@ function runViewTransition(update: () => void) {
 type Screen =
   | "institucional"
   | "login"
+  | "esqueci-senha"
+  | "redefinir-senha"
   | "cadastro"
   | "convite-admin"
   | "portal-cliente"
@@ -1063,7 +1067,7 @@ export function Login({ onNav, onClientLogin }: { onNav: (s: Screen) => void; on
     }
   }
 
-  const glassInput = "w-full bg-transparent border-0 border-b border-white/20 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-bw-dourado transition-colors pr-8";
+  const glassInput = "w-full bg-transparent border-0 border-b border-white/20 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-bw-dourado transition-colors";
   const glassLabel = "block text-[10px] font-mono uppercase tracking-[.18em] text-white/40 mb-1";
 
   return (
@@ -1305,8 +1309,9 @@ function RedefinirSenha({ onNav }: { onNav: (s: Screen) => void }) {
       setErroLink(true);
       return;
     }
-    if (senha.length < 8 || senha.length > 72) {
-      setErro("A senha deve ter entre 8 e 72 caracteres.");
+    const erroSenha = validarSenhaForte(senha);
+    if (erroSenha) {
+      setErro(erroSenha);
       setErroLink(false);
       return;
     }
@@ -1333,10 +1338,20 @@ function RedefinirSenha({ onNav }: { onNav: (s: Screen) => void }) {
   const inputClass = "w-full border-0 border-b border-white/20 bg-transparent py-3 pr-8 text-sm text-white placeholder-white/30 transition-colors focus:border-bw-dourado focus:outline-none";
   return <PublicAuthLayout eyebrow="Segurança da conta" title={<>Uma nova<br /><em className="font-normal text-white/50">senha.</em></>} description="Defina uma senha segura para voltar a acessar o portal BW." onBack={() => onNav("login")}>
     {concluido ? <div className="flex flex-col gap-5"><div className="border border-bw-dourado/40 bg-bw-dourado/10 p-4 text-sm text-bw-areia"><div className="mb-1 font-mono text-[10px] uppercase tracking-[.16em] text-bw-dourado">Senha alterada</div>Sua conta foi desbloqueada. Você será direcionado ao login.</div><button type="button" onClick={() => onNav("login")} className="w-full border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20">Ir para o login</button></div> : <>
-      <div className="mb-7"><h2 className="font-display text-3xl leading-tight text-white">Criar nova senha</h2><p className="mt-1 text-[11px] font-mono text-white/35">Use entre 8 e 72 caracteres</p></div>
+      <div className="mb-7"><h2 className="font-display text-3xl leading-tight text-white">Criar nova senha</h2><p className="mt-1 text-[11px] font-mono text-white/35">Mín. 8 caracteres, com maiúscula, número e caractere especial</p></div>
       {erro && <p className="mb-5 border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200" role="alert">{erro}{erroLink && <button type="button" onClick={() => onNav("esqueci-senha")} className="ml-1 text-bw-dourado underline">Pedir novo link</button>}</p>}
       <form onSubmit={evento => void enviar(evento)} className="flex flex-col gap-5">
-        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Nova senha</label><PasswordInput value={senha} onChange={evento => { setSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Entre 8 e 72 caracteres" className={inputClass} /></div>
+        <div>
+          <label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Nova senha</label>
+          <PasswordInput value={senha} onChange={evento => { setSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Entre 8 e 72 caracteres" className={inputClass} />
+          <div className="mt-2.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+            {avaliarRegrasSenha(senha).map(({ label, ok }) => (
+              <div key={label} className={`flex items-center gap-1.5 text-[9px] font-mono ${ok ? "text-white/70" : "text-white/25"}`}>
+                <span className={ok ? "text-bw-dourado" : ""}>{ok ? "✓" : "–"}</span>{label}
+              </div>
+            ))}
+          </div>
+        </div>
         <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Confirmar senha</label><PasswordInput value={confirmarSenha} onChange={evento => { setConfirmarSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Repita a senha" className={inputClass} /></div>
         <button type="submit" disabled={enviando} className="mt-2 flex w-full items-center justify-center gap-3 border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20 disabled:cursor-not-allowed disabled:opacity-50">{enviando ? "Alterando senha..." : "Alterar senha"}<span className="text-base leading-none">›</span></button>
       </form>
@@ -1434,14 +1449,8 @@ export function Cadastro({ onNav, onClientLogin }: { onNav: (s: Screen) => void;
     const d = v.replace(/\D/g, "").slice(0, 14);
     return d.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5").replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, "$1.$2.$3/$4").replace(/^(\d{2})(\d{3})(\d{3})$/, "$1.$2.$3").replace(/^(\d{2})(\d{3})$/, "$1.$2").replace(/^(\d{2})$/, "$1");
   }
-  function formatCPF(v: string) {
-    const d = v.replace(/\D/g, "").slice(0, 11);
-    return d.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4").replace(/^(\d{3})(\d{3})(\d{3})$/, "$1.$2.$3").replace(/^(\d{3})(\d{3})$/, "$1.$2").replace(/^(\d{3})$/, "$1");
-  }
-  function formatPhone(v: string) {
-    const d = v.replace(/\D/g, "").slice(0, 11);
-    return d.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3").replace(/^(\d{2})(\d{5})$/, "($1) $2").replace(/^(\d{2})$/, "($1");
-  }
+  const formatCPF = maskCpf;
+  const formatPhone = maskTelefone;
 
   useEffect(() => {
     if (!token) return;
@@ -1463,9 +1472,20 @@ export function Cadastro({ onNav, onClientLogin }: { onNav: (s: Screen) => void;
   async function concluirCadastro() {
     if (cadastroConcluido) { onNav("login"); return; }
     if (enviandoRef.current) return;
-    if (!cadastroConcluido && (senha.length < 8 || senha.length > 72 || senha !== confirmarSenha || !aceitou)) {
-      setErroCadastro("Confira a senha (entre 8 e 72 caracteres), a confirmação e o aceite dos termos.");
-      return;
+    if (!cadastroConcluido) {
+      const erroSenha = validarSenhaForte(senha);
+      if (erroSenha) {
+        setErroCadastro(erroSenha);
+        return;
+      }
+      if (senha !== confirmarSenha) {
+        setErroCadastro("As senhas não conferem.");
+        return;
+      }
+      if (!aceitou) {
+        setErroCadastro("Aceite os Termos de Uso e a Política de Privacidade para continuar.");
+        return;
+      }
     }
     enviandoRef.current = true;
     setEnviando(true);
@@ -1503,7 +1523,7 @@ export function Cadastro({ onNav, onClientLogin }: { onNav: (s: Screen) => void;
 
   const steps: CadStep[] = ["dados", "contato", "confirmacao"];
 
-  const glassInput = "w-full bg-transparent border-0 border-b border-white/20 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-bw-dourado transition-colors pr-8";
+  const glassInput = "w-full bg-transparent border-0 border-b border-white/20 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-bw-dourado transition-colors";
   const glassLabel = "block text-[10px] font-mono uppercase tracking-[.18em] text-white/40 mb-1";
   const stepIdx = steps.indexOf(step);
 
@@ -1587,7 +1607,7 @@ export function Cadastro({ onNav, onClientLogin }: { onNav: (s: Screen) => void;
                   </div>
                   <div>
                     <label className={glassLabel}>Data de nascimento</label>
-                    <input type="date" value={dataNascimento} onChange={e => setDataNascimento(e.target.value)} className={glassInput + " font-mono"} />
+                    <input type="date" value={dataNascimento} onChange={e => setDataNascimento(e.target.value)} className={glassInput + " font-mono bw-date-dark"} />
                   </div>
                 </div>
               ) : (
@@ -1639,13 +1659,14 @@ export function Cadastro({ onNav, onClientLogin }: { onNav: (s: Screen) => void;
                   <div><label className={glassLabel}>CPF do responsável</label><input type="text" placeholder="000.000.000-00" value={cpf} onChange={e => setCpf(formatCPF(e.target.value))} className={glassInput + " font-mono"} /></div>
                 </>
               )}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className={glassLabel}>{tab === "pf" ? "E-mail" : "E-mail corporativo"}</label>
-                  <input type="email" maxLength={150} placeholder={tab === "pf" ? "seu@email.com" : "contato@empresa.com.br"} value={email} disabled={emailBloqueado} onChange={e => setEmail(e.target.value)} className={glassInput} />
-                  <p className="text-[9px] font-mono text-white/25 mt-1.5 flex items-center gap-1"><Icon.AlertCircle /> {emailBloqueado ? "E-mail vinculado ao convite" : cadastroPorConvite ? "Cadastro autorizado pelo link da equipe BW" : "Seu cadastro será enviado para a equipe BW"}</p>
-                </div>
-                <div><label className={glassLabel}>{tab === "pf" ? "Celular / WhatsApp" : "Telefone comercial"}</label><input type="tel" placeholder={tab === "pf" ? "(11) 99999-9999" : "(11) 3000-0000"} value={phone} onChange={e => setPhone(formatPhone(e.target.value))} className={glassInput + " font-mono"} /></div>
+              <div>
+                <label className={glassLabel}>{tab === "pf" ? "E-mail" : "E-mail corporativo"}</label>
+                <input type="email" maxLength={150} placeholder={tab === "pf" ? "seu@email.com" : "contato@empresa.com.br"} value={email} disabled={emailBloqueado} onChange={e => setEmail(e.target.value)} className={glassInput} />
+                <p className="text-[9px] font-mono text-white/25 mt-1.5 flex items-center gap-1"><Icon.AlertCircle /> {emailBloqueado ? "E-mail vinculado ao convite" : cadastroPorConvite ? "Cadastro autorizado pelo link da equipe BW" : "Seu cadastro será enviado para a equipe BW"}</p>
+              </div>
+              <div>
+                <label className={glassLabel}>{tab === "pf" ? "Celular / WhatsApp" : "Telefone comercial"}</label>
+                <input type="tel" maxLength={15} placeholder={tab === "pf" ? "(11) 99999-9999" : "(11) 3000-0000"} value={phone} onChange={e => setPhone(formatPhone(e.target.value))} className={glassInput + " font-mono"} />
               </div>
               <ComoConheceuFields comoConheceu={comoConheceu} setComoConheceu={setComoConheceu} instagramUser={instagramUser} setInstagramUser={setInstagramUser} glassInput={glassInput} glassLabel={glassLabel} />
               <button onClick={() => {
@@ -1673,26 +1694,34 @@ export function Cadastro({ onNav, onClientLogin }: { onNav: (s: Screen) => void;
               </div>
               <div>
                 <label className={glassLabel}>Senha</label>
-                <PasswordInput maxLength={72} placeholder="Entre 8 e 72 caracteres" value={senha} onChange={e => setSenha(e.target.value)} className={glassInput} />
-                <div className="flex gap-1 mt-3">
-                  {["","","",""].map((_, i) => (
-                    <div key={i} className="flex-1 h-px bg-white/10" />
-                  ))}
-                </div>
-                <div className="mt-2.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
-                  {[["Mín. 8 caracteres",senha.length >= 8],["Letra maiúscula",/[A-Z]/.test(senha)],["Número",/\d/.test(senha)],["Caractere especial",/[^\w\s]/.test(senha)]].map(([r, ok]) => (
-                    <div key={r as string} className="flex items-center gap-1.5 text-[9px] font-mono text-white/25">
-                      <span>{ok ? "✓" : "–"}</span>{r as string}
-                    </div>
-                  ))}
-                </div>
+                <PasswordInput maxLength={72} placeholder="Entre 8 e 72 caracteres" value={senha} onChange={e => { setSenha(e.target.value); setErroCadastro(""); }} className={glassInput} />
+                {(() => {
+                  const regras = avaliarRegrasSenha(senha);
+                  const atendidas = senha.length > 0 ? regras.filter(r => r.ok).length : 0;
+                  return (
+                    <>
+                      <div className="flex gap-1 mt-3">
+                        {[0, 1, 2, 3].map(i => (
+                          <div key={i} className={`flex-1 h-px transition-colors ${i < atendidas ? "bg-bw-dourado" : "bg-white/10"}`} />
+                        ))}
+                      </div>
+                      <div className="mt-2.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+                        {regras.map(({ label, ok }) => (
+                          <div key={label} className={`flex items-center gap-1.5 text-[9px] font-mono ${ok ? "text-white/70" : "text-white/25"}`}>
+                            <span className={ok ? "text-bw-dourado" : ""}>{ok ? "✓" : "–"}</span>{label}
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
               <div>
                 <label className={glassLabel}>Confirmar senha</label>
-                <PasswordInput maxLength={72} placeholder="Repita a senha" value={confirmarSenha} onChange={e => setConfirmarSenha(e.target.value)} className={glassInput} />
+                <PasswordInput maxLength={72} placeholder="Repita a senha" value={confirmarSenha} onChange={e => { setConfirmarSenha(e.target.value); setErroCadastro(""); }} className={glassInput} />
               </div>
               <div className="flex items-start gap-2.5 pt-1">
-                <input type="checkbox" checked={aceitou} onChange={e => setAceitou(e.target.checked)} className="mt-0.5 accent-bw-dourado" />
+                <input type="checkbox" checked={aceitou} onChange={e => { setAceitou(e.target.checked); setErroCadastro(""); }} className="mt-0.5 accent-bw-dourado" />
                 <label className="text-[10px] font-mono text-white/35 leading-relaxed">Li e aceito os <a href="#" className="text-white/60 hover:text-bw-dourado transition-colors underline">Termos de Uso</a> e a <a href="#" className="text-white/60 hover:text-bw-dourado transition-colors underline">Política de Privacidade</a></label>
               </div>
               <button onClick={() => void concluirCadastro()} disabled={enviando} className="w-full py-3 border border-bw-dourado/60 bg-bw-dourado/10 text-bw-dourado text-[11px] font-mono uppercase tracking-[.18em] hover:bg-bw-dourado/20 transition-colors flex items-center justify-center gap-3 disabled:opacity-50">
@@ -1723,16 +1752,24 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
   const glassLabel = "block text-[10px] font-mono uppercase tracking-[.18em] text-white/40 mb-1.5";
   const readOnly = "w-full bg-transparent border-0 border-b border-white/10 py-3 text-[13px] text-white/40 font-mono cursor-not-allowed select-none";
 
+  const formatCnpjFull = (value: string) => {
+    const digits = onlyDigits(value).slice(0, 14);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 5) return `${digits.slice(0, 2)}.${digits.slice(2)}`;
+    if (digits.length <= 8) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5)}`;
+    if (digits.length <= 12) return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8)}`;
+    return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12)}`;
+  };
+
   // viewmodel / integração com backend
   const vm = useMinhaContaViewModel();
 
-  const [loadingLocal, setLoadingLocal] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [erroSalvar, setErroSalvar] = useState("");
 
   // campos do formulário (controlados)
   const [nome, setNome] = useState("");
   const [sobrenome, setSobrenome] = useState("");
-  const [cpf] = useState("");
   const [dataNascimento, setDataNascimento] = useState<string | undefined>(undefined);
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -1752,8 +1789,13 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
   const [novaSenha, setNovaSenha] = useState("");
   const [confirmarNovaSenha, setConfirmarNovaSenha] = useState("");
 
-  // origem select helper
-  const [comoConheceu, setComoConheceu] = useState("");
+  const tipoEfetivo: ClienteTipo =
+    vm.data?.tipoCliente === "PESSOA_JURIDICA"
+      ? "pj"
+      : vm.data?.tipoCliente === "PESSOA_FISICA"
+      ? "pf"
+      : tipo;
+  const cpfFormatado = vm.data?.cpf ? maskCpf(vm.data.cpf) : "";
 
   // inicializa campos quando dados chegam do backend
   useEffect(() => {
@@ -1761,36 +1803,63 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
       const d = vm.data;
       setNome(d.nome ?? "");
       setSobrenome(d.sobrenome ?? "");
-      if (d.cpf) {
-        // manter CPF como leitura — não sobrescrever
-      }
       setDataNascimento(d.dataNascimento ?? undefined);
       setEmail(d.email ?? "");
-      setTelefone(d.telefone ?? "");
+      setTelefone(maskTelefone(d.telefone || d.empresa?.telefone || ""));
       setOrigemContato(d.origemContato ?? "");
       setInstagramUsername(d.instagramUsername ?? "");
-      setComoConheceu(d.origemContato ?? "");
 
       if (d.empresa) {
-        setCnpj(d.empresa.cnpj ?? "");
+        setCnpj(formatCnpjFull(d.empresa.cnpj ?? ""));
         setRazaoSocial(d.empresa.razaoSocial ?? "");
         setNomeFantasia(d.empresa.nomeFantasia ?? "");
       }
 
       // responsável legal: usar nome/sobrenome do usuário como fallback
       setResponsavelNome(`${d.nome ?? ""} ${d.sobrenome ?? ""}`.trim());
-      setLoadingLocal(false);
     }
   }, [vm.data]);
 
   // salvar alterações
   const salvar = async () => {
+    setErroSalvar("");
+    const digitosTelefone = onlyDigits(telefone);
+    if (digitosTelefone.length < 10) {
+      setErroSalvar("Informe um telefone válido com DDD.");
+      return;
+    }
+
+    const alterandoSenha = Boolean(senhaAtual || novaSenha || confirmarNovaSenha);
+    if (alterandoSenha) {
+      if (!senhaAtual) {
+        setErroSalvar("Informe sua senha atual para alterar a senha.");
+        return;
+      }
+      const erroNovaSenha = validarSenhaForte(novaSenha, "A nova senha");
+      if (erroNovaSenha) {
+        setErroSalvar(erroNovaSenha);
+        return;
+      }
+      if (novaSenha !== confirmarNovaSenha) {
+        setErroSalvar("A confirmação não confere com a nova senha.");
+        return;
+      }
+    }
+
+    let nomeFinal = nome.trim();
+    let sobrenomeFinal = sobrenome.trim();
+    if (tipoEfetivo === "pj" && responsavelNome.trim()) {
+      const partes = responsavelNome.trim().split(/\s+/);
+      nomeFinal = partes[0] ?? nomeFinal;
+      sobrenomeFinal = partes.slice(1).join(" ") || sobrenomeFinal;
+    }
+
     const payload: any = {
-      nome: nome.trim(),
-      sobrenome: sobrenome.trim(),
+      nome: nomeFinal,
+      sobrenome: sobrenomeFinal,
       dataNascimento: dataNascimento ?? null,
       email: email.trim(),
-      telefone: telefone.trim(),
+      telefone: digitosTelefone,
       origemContato: origemContato || null,
       instagramUsername: instagramUsername || null,
       razaoSocial: razaoSocial || null,
@@ -1809,9 +1878,7 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
       setNovaSenha("");
       setConfirmarNovaSenha("");
     } catch (err) {
-      // erro será exposto via vm.error; pode mostrar toast aqui se desejado
-      console.error(err);
-      alert((err as any)?.response?.data?.message || String(err));
+      setErroSalvar(mensagemErroApi(err, "Não foi possível salvar as alterações. Confira os dados e tente novamente."));
     }
   };
 
@@ -1819,41 +1886,46 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
     <div className="w-full h-full overflow-y-auto rounded-sm" style={{ background: "rgba(22,19,15,0.45)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", boxShadow: "0 20px 40px rgba(0,0,0,0.2)" }}>
       <div className="sticky top-0 z-10 px-5 py-6 sm:px-8 sm:py-7" style={{ background: "rgba(22,19,15,0.85)", borderBottom: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(12px)" }}>
         <div className="flex items-center gap-3">
-          <div className="text-[10px] font-mono text-bw-dourado uppercase tracking-[.22em] flex items-center gap-2"><span className="h-px w-4 bg-bw-dourado" /> {tipo === "pf" ? "Pessoa Física" : "Pessoa Jurídica"}</div>
+          <div className="text-[10px] font-mono text-bw-dourado uppercase tracking-[.22em] flex items-center gap-2"><span className="h-px w-4 bg-bw-dourado" /> {tipoEfetivo === "pf" ? "Pessoa Física" : "Pessoa Jurídica"}</div>
         </div>
         <div className="font-display text-3xl tracking-tight text-white mt-3">Minha Conta</div>
       </div>
 
       <div className="flex flex-col gap-10 px-5 py-6 sm:px-8 sm:py-8">
-        {tipo === "pf" ? (
+        {erroSalvar && (
+          <p role="alert" className="border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200">
+            {erroSalvar}
+          </p>
+        )}
+        {tipoEfetivo === "pf" ? (
           <>
             <section className="flex flex-col gap-5">
               <div className="text-[9px] font-mono uppercase tracking-[.2em] text-white/25">Dados pessoais</div>
               <div className="grid sm:grid-cols-2 gap-x-5 gap-y-5">
                 <div>
                   <label className={glassLabel}>Nome</label>
-                  <input type="text" value={nome} onChange={e => setNome(e.target.value)} className={glassInput} />
+                  <input type="text" value={nome} onChange={e => { setNome(e.target.value); setErroSalvar(""); }} className={glassInput} />
                 </div>
                 <div>
                   <label className={glassLabel}>Sobrenome</label>
-                  <input type="text" value={sobrenome} onChange={e => setSobrenome(e.target.value)} className={glassInput} />
+                  <input type="text" value={sobrenome} onChange={e => { setSobrenome(e.target.value); setErroSalvar(""); }} className={glassInput} />
                 </div>
                 <div>
                   <label className={glassLabel}>CPF</label>
-                  <input type="text" value={vm.data?.cpf ? vm.data.cpf : ""} readOnly className={readOnly} />
+                  <input type="text" value={cpfFormatado} placeholder="000.000.000-00" readOnly className={readOnly} />
                   <div className="text-[9px] font-mono text-white/20 mt-1">Não editável</div>
                 </div>
                 <div>
                   <label className={glassLabel}>Data de nascimento</label>
-                  <input type="date" value={dataNascimento ?? ""} onChange={e => setDataNascimento(e.target.value)} className={glassInput} />
+                  <input type="date" value={dataNascimento ?? ""} onChange={e => setDataNascimento(e.target.value)} className={glassInput + " font-mono bw-date-dark"} />
                 </div>
                 <div className="col-span-2">
                   <label className={glassLabel}>E-mail</label>
-                  <input type="email" value={email} onChange={e => setEmail(e.target.value)} className={glassInput} />
+                  <input type="email" value={email} onChange={e => { setEmail(e.target.value); setErroSalvar(""); }} className={glassInput} />
                 </div>
                 <div className="col-span-2">
                   <label className={glassLabel}>Celular / WhatsApp</label>
-                  <input type="tel" value={telefone} onChange={e => setTelefone(e.target.value)} className={glassInput} />
+                  <input type="tel" inputMode="tel" maxLength={15} placeholder="(11) 99999-9999" value={telefone} onChange={e => { setTelefone(maskTelefone(e.target.value)); setErroSalvar(""); }} className={glassInput + " font-mono"} />
                 </div>
               </div>
             </section>
@@ -1883,12 +1955,12 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
               <div className="text-[9px] font-mono uppercase tracking-[.2em] text-white/25">Dados da empresa</div>
               <div>
                 <label className={glassLabel}>CNPJ</label>
-                <input type="text" value={cnpj} readOnly className={readOnly} />
+                <input type="text" value={cnpj} placeholder="00.000.000/0001-00" readOnly className={readOnly} />
                 <div className="text-[9px] font-mono text-white/20 mt-1">Não editável</div>
               </div>
               <div>
                 <label className={glassLabel}>Razão social</label>
-                <input type="text" value={razaoSocial} onChange={e => setRazaoSocial(e.target.value)} className={glassInput} />
+                <input type="text" value={razaoSocial} onChange={e => { setRazaoSocial(e.target.value); setErroSalvar(""); }} className={glassInput} />
                 <div className="text-[9px] font-mono text-white/20 mt-1">Validado na Receita Federal</div>
               </div>
               <div>
@@ -1897,22 +1969,22 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
               </div>
               <div>
                 <label className={glassLabel}>E-mail corporativo</label>
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} className={glassInput} />
+                <input type="email" value={email} onChange={e => { setEmail(e.target.value); setErroSalvar(""); }} className={glassInput} />
               </div>
               <div>
                 <label className={glassLabel}>Telefone comercial</label>
-                <input type="tel" value={telefone} onChange={e => setTelefone(e.target.value)} className={glassInput} />
+                <input type="tel" inputMode="tel" maxLength={15} placeholder="(11) 3000-0000" value={telefone} onChange={e => { setTelefone(maskTelefone(e.target.value)); setErroSalvar(""); }} className={glassInput + " font-mono"} />
               </div>
             </section>
             <section className="flex flex-col gap-5">
               <div className="text-[9px] font-mono uppercase tracking-[.2em] text-white/25">Responsável legal</div>
               <div>
                 <label className={glassLabel}>Nome completo</label>
-                <input type="text" value={responsavelNome} onChange={e => setResponsavelNome(e.target.value)} className={glassInput} />
+                <input type="text" value={responsavelNome} onChange={e => { setResponsavelNome(e.target.value); setErroSalvar(""); }} className={glassInput} />
               </div>
               <div>
                 <label className={glassLabel}>CPF do responsável</label>
-                <input type="text" value={vm.data?.cpf ? vm.data.cpf : ""} readOnly className={readOnly} />
+                <input type="text" value={cpfFormatado} placeholder="000.000.000-00" readOnly className={readOnly} />
                 <div className="text-[9px] font-mono text-white/20 mt-1">Não editável</div>
               </div>
             </section>
@@ -1942,16 +2014,23 @@ function ClienteConta({ tipo }: { tipo: ClienteTipo }) {
           <div className="text-[9px] font-mono uppercase tracking-[.2em] text-white/25">Segurança</div>
           <div>
             <label className={glassLabel}>Senha atual</label>
-            <PasswordInput placeholder="••••••••" value={senhaAtual} onChange={e => setSenhaAtual(e.target.value)} className={glassInput} />
+            <PasswordInput placeholder="••••••••" value={senhaAtual} onChange={e => { setSenhaAtual(e.target.value); setErroSalvar(""); }} className={glassInput} />
           </div>
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
               <label className={glassLabel}>Nova senha</label>
-              <PasswordInput placeholder="Mínimo 8 caracteres" value={novaSenha} onChange={e => setNovaSenha(e.target.value)} className={glassInput} />
+              <PasswordInput maxLength={72} placeholder="Mínimo 8 caracteres" value={novaSenha} onChange={e => { setNovaSenha(e.target.value); setErroSalvar(""); }} className={glassInput} />
+              <div className="mt-2.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+                {avaliarRegrasSenha(novaSenha).map(({ label, ok }) => (
+                  <div key={label} className={`flex items-center gap-1.5 text-[9px] font-mono ${ok ? "text-white/70" : "text-white/25"}`}>
+                    <span className={ok ? "text-bw-dourado" : ""}>{ok ? "✓" : "–"}</span>{label}
+                  </div>
+                ))}
+              </div>
             </div>
             <div>
               <label className={glassLabel}>Confirmar nova senha</label>
-              <PasswordInput placeholder="Repita" value={confirmarNovaSenha} onChange={e => setConfirmarNovaSenha(e.target.value)} className={glassInput} />
+              <PasswordInput maxLength={72} placeholder="Repita" value={confirmarNovaSenha} onChange={e => { setConfirmarNovaSenha(e.target.value); setErroSalvar(""); }} className={glassInput} />
             </div>
           </div>
         </section>
@@ -3703,8 +3782,17 @@ function ConfiguracoesConta() {
         setError("O CNPJ informado não corresponde ao cadastro da empresa.");
         return;
       }
-      if (!currentPassword || newPassword.length < 8 || newPassword.length > 72 || newPassword !== confirmPassword) {
-        setError("Confira a senha atual e informe a nova senha (8 a 72 caracteres) igualmente nos dois campos.");
+      if (!currentPassword) {
+        setError("Informe sua senha atual.");
+        return;
+      }
+      const erroNovaSenha = validarSenhaForte(newPassword, "A nova senha");
+      if (erroNovaSenha) {
+        setError(erroNovaSenha);
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        setError("A confirmação não confere com a nova senha.");
         return;
       }
     }
@@ -3919,7 +4007,14 @@ function ConfiguracoesConta() {
                 </label>
                 <label className="flex flex-col gap-1.5">
                   <span className={labelClass}>Nova senha</span>
-                  <PasswordInput value={newPassword} onChange={event => { setNewPassword(event.target.value); setError(""); }} disabled={!isCnpjVerified} autoComplete="new-password" placeholder="Mínimo de 8 caracteres" className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-50`} toggleClassName="text-bw-madeira" />
+                  <PasswordInput maxLength={72} value={newPassword} onChange={event => { setNewPassword(event.target.value); setError(""); }} disabled={!isCnpjVerified} autoComplete="new-password" placeholder="Mínimo de 8 caracteres" className={`${fieldClass} disabled:cursor-not-allowed disabled:opacity-50`} toggleClassName="text-bw-madeira" />
+                  <div className="mt-1.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+                    {avaliarRegrasSenha(newPassword).map(({ label, ok }) => (
+                      <div key={label} className={`flex items-center gap-1.5 text-[9px] font-mono ${ok ? "text-bw-madeira" : "text-bw-muted"}`}>
+                        <span className={ok ? "text-bw-dourado font-semibold" : ""}>{ok ? "✓" : "–"}</span>{label}
+                      </div>
+                    ))}
+                  </div>
                 </label>
                 <label className="flex flex-col gap-1.5">
                   <span className={labelClass}>Confirmar nova senha</span>
