@@ -55,6 +55,14 @@ export async function login(email: string, senha: string): Promise<LoginResult> 
   return { ...data, perfil: payload.perfil, payload };
 }
 
+export async function solicitarRedefinicaoSenha(email: string): Promise<void> {
+  await axios.post("/v1/api/auth/esqueci-senha", { email });
+}
+
+export async function redefinirSenha(token: string, senha: string, confirmarSenha: string): Promise<void> {
+  await axios.post("/v1/api/auth/redefinir-senha", { token, senha, confirmarSenha });
+}
+
 export function logout(): void {
   for (const storage of [localStorage, sessionStorage]) {
     storage.removeItem("authToken");

@@ -1052,7 +1052,9 @@ export function Login({ onNav, onClientLogin }: { onNav: (s: Screen) => void; on
       if (!err?.response && import.meta.env.VITE_USE_MOCK === "true") { if (email.toLowerCase().includes("admin") || email.toLowerCase().includes("bwtestes")) { onNav("funil"); } else { onClientLogin(tab); } return; }
       const status = err?.response?.status;
       setError(
-        status === 401 || status === 403
+        status === 423
+          ? mensagemErroApi(err, "Esta conta está temporariamente bloqueada. Use " + "Esqueci minha senha" + " para recuperar o acesso.")
+          : status === 401 || status === 403
           ? "E-mail ou senha inválidos."
           : "Não foi possível entrar. Verifique se o backend está no ar e tente novamente."
       );
@@ -1131,7 +1133,7 @@ export function Login({ onNav, onClientLogin }: { onNav: (s: Screen) => void; on
                     <label className={glassLabel}>Senha</label>
                     <PasswordInput placeholder="••••••••" value={pfPassword} onChange={e => setPfPassword(e.target.value)} onKeyDown={e => { if (e.key === "Enter") handleLogin(pfEmail, pfPassword); }} className={glassInput} />
                     <div className="text-right mt-2">
-                      <a href="#" className="text-[10px] font-mono text-white/30 hover:text-bw-dourado transition-colors">Esqueci minha senha</a>
+                      <button type="button" onClick={() => onNav("esqueci-senha")} className="text-[10px] font-mono text-white/50 underline underline-offset-2 hover:text-bw-dourado transition-colors">Esqueci minha senha</button>
                     </div>
                   </div>
                   <button onClick={() => handleLogin(pfEmail, pfPassword)} disabled={loading} className="mt-2 w-full py-3 border border-bw-dourado/60 bg-bw-dourado/10 text-bw-dourado text-[11px] font-mono uppercase tracking-[.18em] hover:bg-bw-dourado/20 transition-colors flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -1153,7 +1155,7 @@ export function Login({ onNav, onClientLogin }: { onNav: (s: Screen) => void; on
                     <label className={glassLabel}>Senha</label>
                     <PasswordInput placeholder="••••••••" value={pjPassword} onChange={e => setPjPassword(e.target.value)} onKeyDown={e => { if (e.key === "Enter") handleLogin(pjEmail, pjPassword); }} className={glassInput} />
                     <div className="text-right mt-2">
-                      <a href="#" className="text-[10px] font-mono text-white/30 hover:text-bw-dourado transition-colors">Esqueci minha senha</a>
+                      <button type="button" onClick={() => onNav("esqueci-senha")} className="text-[10px] font-mono text-white/50 underline underline-offset-2 hover:text-bw-dourado transition-colors">Esqueci minha senha</button>
                     </div>
                   </div>
                   <button onClick={() => handleLogin(pjEmail, pjPassword)} disabled={loading} className="mt-2 w-full py-3 border border-bw-dourado/60 bg-bw-dourado/10 text-bw-dourado text-[11px] font-mono uppercase tracking-[.18em] hover:bg-bw-dourado/20 transition-colors flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -1195,6 +1197,151 @@ export function Login({ onNav, onClientLogin }: { onNav: (s: Screen) => void; on
       </div>
     </div>
   );
+}
+
+function mensagemErroApi(erro: unknown, padrao: string): string {
+  const dados = (erro as { response?: { data?: unknown } })?.response?.data;
+  if (typeof dados === "string" && dados.trim()) return dados;
+  if (typeof dados === "object" && dados !== null && "message" in dados && typeof dados.message === "string") return dados.message;
+  // ResponseStatusException do Spring é serializado como ProblemDetail.
+  if (typeof dados === "object" && dados !== null && "detail" in dados && typeof dados.detail === "string") return dados.detail;
+  return padrao;
+}
+
+function PublicAuthLayout({
+  eyebrow,
+  title,
+  description,
+  onBack,
+  children,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  description: string;
+  onBack: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="relative flex min-h-full overflow-hidden bg-bw-preto">
+      <img src={bwLoginBg} alt="Projeto de marcenaria BW" className="absolute inset-0 h-full w-full object-cover opacity-50" style={{ filter: "blur(2px)" }} />
+      <div className="absolute inset-0 bg-bw-preto/60" />
+      <div className="relative z-10 hidden w-1/2 flex-col justify-center px-16 xl:px-24 lg:flex">
+        <button onClick={onBack} className="mb-16 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.18em] text-white/40 transition-colors hover:text-bw-dourado"><span>←</span> Voltar ao login</button>
+        <div className="mb-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[.22em] text-bw-dourado"><span className="h-px w-6 bg-bw-dourado" /> {eyebrow}</div>
+        <h1 className="mb-8 font-display text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[.85] tracking-[-.04em] text-white">{title}</h1>
+        <p className="max-w-md text-sm leading-relaxed text-white/55">{description}</p>
+      </div>
+      <div className="relative z-10 flex w-full items-center justify-center px-6 py-12 lg:w-1/2">
+        <div className="w-full max-w-[400px]" style={{ background: "rgba(22,19,15,0.55)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "2px", backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)", padding: "40px 40px 36px" }}>
+          <div className="mb-10"><img src={bwLogo} alt="BW Arquitetura e Marcenaria" style={{ height: "60px", width: "auto", mixBlendMode: "screen" }} /><div className="mt-2 text-[10px] font-mono uppercase tracking-[.18em] text-white/30">Portal do cliente</div></div>
+          {children}
+          <div className="mt-8 border-t border-white/8 pt-6 text-center lg:hidden"><button onClick={onBack} className="text-[10px] font-mono text-white/35 transition-colors hover:text-bw-dourado">← Voltar ao login</button></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EsqueciSenha({ onNav }: { onNav: (s: Screen) => void }) {
+  const [email, setEmail] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+  const [enviado, setEnviado] = useState(false);
+  const [segundosRestantes, setSegundosRestantes] = useState(0);
+
+  useEffect(() => {
+    if (!segundosRestantes) return;
+    const temporizador = window.setTimeout(() => setSegundosRestantes(segundos => segundos - 1), 1000);
+    return () => window.clearTimeout(temporizador);
+  }, [segundosRestantes]);
+
+  const enviar = async (evento: React.FormEvent<HTMLFormElement>) => {
+    evento.preventDefault();
+    if (enviando || segundosRestantes) return;
+    setEnviando(true);
+    setErro("");
+    try {
+      await solicitarRedefinicaoSenha(email.trim());
+      setEnviado(true);
+      setSegundosRestantes(60);
+    } catch (causa) {
+      setErro(mensagemErroApi(causa, "Informe um e-mail válido."));
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const inputClass = "w-full border-0 border-b border-white/20 bg-transparent py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-bw-dourado focus:outline-none";
+  return <PublicAuthLayout eyebrow="Recuperação de acesso" title={<>Esqueceu<br /><em className="font-normal text-white/50">a senha?</em></>} description="Informe seu e-mail para receber um link seguro de redefinição de senha." onBack={() => onNav("login")}>
+    <div className="mb-7"><h2 className="font-display text-3xl leading-tight text-white">Redefinir senha</h2><p className="mt-1 text-[11px] font-mono text-white/35">Enviaremos um link para o seu e-mail</p></div>
+    {enviado && <p className="mb-5 border border-bw-dourado/40 bg-bw-dourado/10 px-3 py-3 text-xs leading-relaxed text-bw-areia" role="status">Se esse e-mail estiver cadastrado, enviamos um link para redefinir a senha.</p>}
+    {erro && <p className="mb-5 border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200" role="alert">{erro}</p>}
+    <form onSubmit={evento => void enviar(evento)} className="flex flex-col gap-6">
+      <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">E-mail</label><input type="email" autoComplete="email" required maxLength={150} placeholder="seu@email.com" value={email} onChange={evento => { setEmail(evento.target.value); setErro(""); }} className={inputClass} /></div>
+      <button type="submit" disabled={enviando || segundosRestantes > 0} className="mt-2 flex w-full items-center justify-center gap-3 border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20 disabled:cursor-not-allowed disabled:opacity-50">{enviando ? "Enviando..." : segundosRestantes ? `Aguarde ${segundosRestantes}s` : enviado ? "Reenviar link" : "Enviar link"}<span className="text-base leading-none">›</span></button>
+    </form>
+  </PublicAuthLayout>;
+}
+
+function RedefinirSenha({ onNav }: { onNav: (s: Screen) => void }) {
+  const [senha, setSenha] = useState("");
+  const [confirmarSenha, setConfirmarSenha] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState("");
+  const [erroLink, setErroLink] = useState(false);
+  const [concluido, setConcluido] = useState(false);
+  const token = new URLSearchParams(window.location.search).get("token")?.trim() ?? "";
+
+  useEffect(() => {
+    if (!concluido) return;
+    const redirecionamento = window.setTimeout(() => onNav("login"), 1800);
+    return () => window.clearTimeout(redirecionamento);
+  }, [concluido, onNav]);
+
+  const enviar = async (evento: React.FormEvent<HTMLFormElement>) => {
+    evento.preventDefault();
+    if (!token) {
+      setErro("Link inválido ou expirado.");
+      setErroLink(true);
+      return;
+    }
+    if (senha.length < 8 || senha.length > 72) {
+      setErro("A senha deve ter entre 8 e 72 caracteres.");
+      setErroLink(false);
+      return;
+    }
+    if (senha !== confirmarSenha) {
+      setErro("As senhas não conferem.");
+      setErroLink(false);
+      return;
+    }
+    setEnviando(true);
+    setErro("");
+    setErroLink(false);
+    try {
+      await redefinirSenha(token, senha, confirmarSenha);
+      setConcluido(true);
+    } catch (causa) {
+      const mensagem = mensagemErroApi(causa, "Não foi possível alterar a senha. Tente novamente.");
+      setErro(mensagem);
+      setErroLink(mensagem === "Link inválido ou expirado" || mensagem === "Link inválido ou expirado.");
+    } finally {
+      setEnviando(false);
+    }
+  };
+
+  const inputClass = "w-full border-0 border-b border-white/20 bg-transparent py-3 pr-8 text-sm text-white placeholder-white/30 transition-colors focus:border-bw-dourado focus:outline-none";
+  return <PublicAuthLayout eyebrow="Segurança da conta" title={<>Uma nova<br /><em className="font-normal text-white/50">senha.</em></>} description="Defina uma senha segura para voltar a acessar o portal BW." onBack={() => onNav("login")}>
+    {concluido ? <div className="flex flex-col gap-5"><div className="border border-bw-dourado/40 bg-bw-dourado/10 p-4 text-sm text-bw-areia"><div className="mb-1 font-mono text-[10px] uppercase tracking-[.16em] text-bw-dourado">Senha alterada</div>Sua conta foi desbloqueada. Você será direcionado ao login.</div><button type="button" onClick={() => onNav("login")} className="w-full border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20">Ir para o login</button></div> : <>
+      <div className="mb-7"><h2 className="font-display text-3xl leading-tight text-white">Criar nova senha</h2><p className="mt-1 text-[11px] font-mono text-white/35">Use entre 8 e 72 caracteres</p></div>
+      {erro && <p className="mb-5 border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-200" role="alert">{erro}{erroLink && <button type="button" onClick={() => onNav("esqueci-senha")} className="ml-1 text-bw-dourado underline">Pedir novo link</button>}</p>}
+      <form onSubmit={evento => void enviar(evento)} className="flex flex-col gap-5">
+        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Nova senha</label><PasswordInput value={senha} onChange={evento => { setSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Entre 8 e 72 caracteres" className={inputClass} /></div>
+        <div><label className="mb-1 block text-[10px] font-mono uppercase tracking-[.18em] text-white/40">Confirmar senha</label><PasswordInput value={confirmarSenha} onChange={evento => { setConfirmarSenha(evento.target.value); setErro(""); setErroLink(false); }} autoComplete="new-password" minLength={8} maxLength={72} required placeholder="Repita a senha" className={inputClass} /></div>
+        <button type="submit" disabled={enviando} className="mt-2 flex w-full items-center justify-center gap-3 border border-bw-dourado/60 bg-bw-dourado/10 py-3 text-[11px] font-mono uppercase tracking-[.18em] text-bw-dourado transition-colors hover:bg-bw-dourado/20 disabled:cursor-not-allowed disabled:opacity-50">{enviando ? "Alterando senha..." : "Alterar senha"}<span className="text-base leading-none">›</span></button>
+      </form>
+    </>}
+  </PublicAuthLayout>;
 }
 
 // ─── SCREEN: Cadastro ─────────────────────────────────────────────────────────
@@ -3801,6 +3948,8 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     if (window.location.pathname === "/convite-admin" || params.get("acao") === "recusar") return "convite-admin";
     if (window.location.pathname === "/cadastro") return "cadastro";
+    if (window.location.pathname === "/esqueci-senha") return "esqueci-senha";
+    if (window.location.pathname === "/redefinir-senha") return "redefinir-senha";
     if (import.meta.env.VITE_USE_MOCK === "true") {
       const tela = sessionStorage.getItem("mockTelaAtual") as Screen | null;
       if (tela === "portal-cliente" || (tela !== null && platformScreens.includes(tela))) return tela;
@@ -3827,8 +3976,18 @@ export default function App() {
       logout();
       setPerfil(null);
     }
-    if (destino !== "cadastro" && window.location.pathname === "/cadastro") window.history.replaceState(null, "", "/");
-    if (destino !== "convite-admin" && window.location.pathname === "/convite-admin") window.history.replaceState(null, "", "/");
+    const rotasPublicas: Partial<Record<Screen, string>> = {
+      cadastro: "/cadastro",
+      "esqueci-senha": "/esqueci-senha",
+      "redefinir-senha": "/redefinir-senha",
+      "convite-admin": "/convite-admin",
+    };
+    const rotaDestino = rotasPublicas[destino];
+    if (rotaDestino && window.location.pathname !== rotaDestino) {
+      window.history.pushState(null, "", rotaDestino);
+    } else if (!rotaDestino && ["/cadastro", "/convite-admin", "/esqueci-senha", "/redefinir-senha"].includes(window.location.pathname)) {
+      window.history.replaceState(null, "", "/");
+    }
     if (destino === "portal-cliente" && (perfil ?? getPerfilAtual()) !== "CLIENTE" && import.meta.env.VITE_USE_MOCK !== "true") return setScreen("login");
     if (platformScreens.includes(destino) && (perfil ?? getPerfilAtual()) !== "ADMIN" && import.meta.env.VITE_USE_MOCK !== "true") return setScreen("login");
     if (import.meta.env.VITE_USE_MOCK === "true") {
@@ -3854,6 +4013,8 @@ export default function App() {
 
   if (screen === "institucional") return <SiteInstitucionalPremium onNav={navegar} />;
   if (screen === "login") return <Login onNav={handleLoginNav} onClientLogin={handleClientLogin} />;
+  if (screen === "esqueci-senha") return <EsqueciSenha onNav={navegar} />;
+  if (screen === "redefinir-senha") return <RedefinirSenha onNav={navegar} />;
   if (screen === "cadastro") return <Cadastro onNav={navegar} onClientLogin={handleClientLogin} />;
   if (screen === "convite-admin") return <ConviteAdminView onGoLogin={() => navegar("login")} onGoHome={() => navegar("institucional")} onAdminAuthenticated={() => handleLoginNav("funil")} />;
   if (screen === "portal-cliente") return <PortalCliente tipo={clienteTipo} onNav={navegar} />;
