@@ -8,6 +8,7 @@ import {
   validarConviteAdmin,
   type ConviteAdminValidacaoResponse,
 } from "@/api/administradores";
+import { avaliarRegrasSenha, validarSenhaForte } from "@/utils/senha";
 
 type Props = {
   onGoLogin: () => void;
@@ -177,8 +178,9 @@ export default function ConviteAdminView({ onGoLogin, onGoHome, onAdminAuthentic
       setErro("Informe o token recebido no e-mail.");
       return;
     }
-    if (senha.length < 8 || senha.length > 72) {
-      setErro("A senha deve ter entre 8 e 72 caracteres.");
+    const erroSenha = validarSenhaForte(senha);
+    if (erroSenha) {
+      setErro(erroSenha);
       return;
     }
     if (senha !== confirmarSenha) {
@@ -387,14 +389,14 @@ export default function ConviteAdminView({ onGoLogin, onGoHome, onAdminAuthentic
                     className={glassInput}
                     required
                   />
-                  <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+                  <div className="mt-2.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
                     {[
-                      ["8 a 72 caracteres", senha.length >= 8 && senha.length <= 72],
-                      ["Senhas conferem", senha.length >= 8 && senha === confirmarSenha],
+                      ...avaliarRegrasSenha(senha).map(({ label, ok }) => [label, ok] as const),
+                      ["Senhas conferem", senha.length >= 8 && senha === confirmarSenha] as const,
                     ].map(([label, ok]) => (
-                      <div key={label as string} className="flex items-center gap-1.5 text-[9px] font-mono text-white/30">
+                      <div key={label} className={`flex items-center gap-1.5 text-[9px] font-mono ${ok ? "text-white/70" : "text-white/30"}`}>
                         <span className={ok ? "text-bw-dourado" : ""}>{ok ? "✓" : "–"}</span>
-                        {label as string}
+                        {label}
                       </div>
                     ))}
                   </div>
