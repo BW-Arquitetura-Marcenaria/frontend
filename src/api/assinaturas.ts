@@ -12,12 +12,21 @@ const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 
 // Apenas rotas internas do backend BW. Toda a orquestração da Clicksign é responsabilidade do backend.
 
+const PROJETOS_POR_PAGINA = 100;
+const PROJETOS_MAX_PAGINAS = 20; // trava de segurança (até 2.000 projetos)
+
+// Carrega todas as páginas de /v1/projetos (o backend pagina; padrão = 10 por página).
 export async function listarProjetos(): Promise<ProjetoResumo[]> {
   if (USE_MOCK) return mock.projetos();
-  const resp = await axios.get<Page<ProjetoResumo>>("/v1/projetos", {
-    params: { page: 0, size: 100, sort: "id,desc" },
-  });
-  return resp.data.content ?? [];
+  const todos: ProjetoResumo[] = [];
+  for (let page = 0; page < PROJETOS_MAX_PAGINAS; page++) {
+    const resp = await axios.get<Page<ProjetoResumo>>("/v1/projetos", {
+      params: { page, size: PROJETOS_POR_PAGINA, sort: "id,desc" },
+    });
+    todos.push(...(resp.data.content ?? []));
+    if (page + 1 >= (resp.data.totalPages ?? 1)) break;
+  }
+  return todos;
 }
 
 export async function listarAssinaturas(projetoId: number): Promise<AssinaturaContrato[]> {

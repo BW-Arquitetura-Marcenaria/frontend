@@ -15,6 +15,7 @@ const STATUS_CONTRATO: Record<string, { label: string; cls: string }> = {
 };
 const STATUS_SIGNATARIO: Record<string, { label: string; cls: string }> = {
   PENDENTE: { label: "Pendente", cls: "border-amber-300 bg-amber-50 text-amber-800" },
+  ENCERRADO: { label: "Não assinado", cls: "border-neutral-400 bg-neutral-100 text-neutral-600" },
   ASSINADO: { label: "Assinado", cls: "border-green-300 bg-green-50 text-green-800" },
   RECUSADO: { label: "Recusado", cls: "border-red-300 bg-red-50 text-red-800" },
 };
@@ -124,9 +125,7 @@ function EnviarContratoModal({
                   </span>
                 </div>
               )}
-              {form.arquivoGrande && (
-                <p className="mt-1 text-xs text-amber-700">Arquivo acima de 1 MB: o servidor pode recusar o envio dependendo da configuração.</p>
-              )}
+              <p className="mt-1 text-xs text-bw-muted">Somente PDF, até 10 MB.</p>
               {form.arquivoErro && <p id={`${uid}-arquivo-err`} role="alert" className="mt-1 text-xs text-red-600">{form.arquivoErro}</p>}
             </div>
 
@@ -157,7 +156,7 @@ function EnviarContratoModal({
                     <div className="grid gap-3 sm:grid-cols-2">
                       {field("nome", "Nome", { type: "text", autoComplete: "off", placeholder: "Nome completo" })}
                       {field("email", "E-mail", { type: "email", autoComplete: "off", placeholder: "email@exemplo.com" })}
-                      {field("telefone", "Telefone (opcional)", { type: "tel", inputMode: "tel", autoComplete: "off", placeholder: "(11) 99999-9999" })}
+                      {field("telefone", "Telefone (opcional, com DDD)", { type: "tel", inputMode: "tel", autoComplete: "off", placeholder: "(11) 99999-9999" })}
                       {field("cpf", "CPF (opcional)", { type: "text", inputMode: "numeric", autoComplete: "off", placeholder: "000.000.000-00", className: `${inputCls} font-mono` })}
                     </div>
                   </div>
@@ -215,7 +214,8 @@ function ContratoCard({ a }: { a: AssinaturaContrato }) {
               {sigs.map(s => (
                 <li key={s.id} className="flex flex-col gap-1 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
                   <span className="min-w-0"><span className="block truncate text-bw-preto">{s.nome}</span><span className="block truncate text-xs text-bw-muted">{s.email}</span></span>
-                  <Badge value={s.status} map={STATUS_SIGNATARIO} />
+                  {/* O backend só marca o signatário como RECUSADO/ASSINADO via webhook; em contrato encerrado, PENDENTE vira "Não assinado". */}
+                  <Badge value={s.status === "PENDENTE" && (a.status === "CANCELADO" || a.status === "RECUSADO") ? "ENCERRADO" : s.status} map={STATUS_SIGNATARIO} />
                 </li>
               ))}
             </ul>
